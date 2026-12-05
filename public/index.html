@@ -199,7 +199,7 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 
 <section class="hero" id="home" data-scene="cycle"><div class="stage">
   <div class="lede">
-    <h1 class="rot" id="rot" aria-live="off"><span class="on">The world&rsquo;s first <span style="white-space:nowrap">self-recursive</span> community.</span><span aria-hidden="true" class="long">Inspired by the Croatian phrase, &lsquo;fjaka&rsquo; is a dreamy state born from contentedness in one&rsquo;s&nbsp;life.</span><span aria-hidden="true" class="long">55% of people trust AI to act in their best interests. Only 34% trust the companies behind&nbsp;it.<small class="src">Collective Intelligence Project, 2025 Global Dialogues Index</small></span><span aria-hidden="true">We believe you should reap what you sow, and enjoy the benefits of your&nbsp;labour.</span></h1>
+    <h1 class="rot" id="rot" aria-live="off"><span class="on">The world&rsquo;s first <span style="white-space:nowrap">self-recursive</span> community.</span><span aria-hidden="true" class="long">Inspired by the Croatian phrase, &lsquo;fjaka&rsquo; is a dreamy state born from contentedness in one&rsquo;s&nbsp;life.</span><span aria-hidden="true">We believe you should reap what you sow, and enjoy the benefits of your&nbsp;labour.</span></h1>
     <a class="herocta" href="#join">Greet your neighbours <span aria-hidden="true">&rarr;</span></a>
     <div class="ticks" id="ticks" role="group" aria-label="Scenes"></div>
   </div>
@@ -965,7 +965,7 @@ ticks.innerHTML=CH.map(c=>`<button aria-label="Show: ${c.n}"></button>`).join(""
 const tb=[...ticks.children];tb.forEach((b,i)=>b.addEventListener("click",()=>jump(i)));
 function jump(i){i=(i+CH.length)%CH.length;heroT=Math.floor(heroT/LOOP)*LOOP+CH[i].s+.05}
 const ROT=[...document.querySelectorAll("#rot>span")];let rotI=0;
-function setCap(i){const T=CH[i].s,j=T<PH.D?0:T<PH.TOUCH?1:T<PH.G?2:3;/* community over the world, fjaka over the table and the reach, the trust figure over the handshake, reap and sow over the fields */if(j===rotI)return;rotI=j;ROT.forEach((e,k)=>{e.classList.toggle("on",k===j);e.setAttribute("aria-hidden",k!==j)})}
+function setCap(i){const T=CH[i].s,j=T<PH.E?0:T<PH.G?1:2;if(j===rotI)return;rotI=j;ROT.forEach((e,k)=>{e.classList.toggle("on",k===j);e.setAttribute("aria-hidden",k!==j)})}
 function show(i){if(i===cur)return;prev=cur;cur=i;sceneT[cur]=0;trans=reduce?1:0;
  const pts=[[mouse.sx,mouse.sy],[W*.12,H*.85],[W*.88,H*.2],[W*.5,H*.45],[W*.15,H*.15]];origin=active()>.5?pts[0]:pts[1+Math.floor(hash(now)*4)]}
 const zones=[...document.querySelectorAll("[data-scene]")];
