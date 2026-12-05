@@ -1,0 +1,9 @@
+{
+  // FJAKA: a static site served as Worker assets (no build step)
+  "name": "fjaka",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  }
+}
