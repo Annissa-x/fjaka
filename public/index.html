@@ -178,7 +178,16 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
   summary{grid-template-columns:minmax(0,1fr) auto}summary time{grid-column:1/-1}details p{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
-.snd[hidden]{display:none!important}.rot .src{display:block;margin-top:.7em;font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;font-size:12px;letter-spacing:.02em;color:#6b6860}</style>
+.snd[hidden]{display:none!important}.rot .src{display:block;margin-top:.7em;font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;font-size:12px;letter-spacing:.02em;color:#6b6860}
+/* sign-up page as a quiet plate: a hand-drawn relief of neighbours working the land, a spaced serif title, then the form */
+.relief{margin:clamp(10px,4vh,40px) auto 26px;width:min(720px,100%)}
+.relief canvas{display:block;width:100%;height:auto}
+.jform{max-width:720px;text-align:center}
+.jform h2{font-size:clamp(17px,2.2vw,26px);letter-spacing:.18em;text-transform:uppercase;line-height:1.5;font-weight:500;margin:0 auto 18px;max-width:30ch}
+.jform .jlead{max-width:520px;margin:0 auto 40px;font-size:16px}
+.jform>label,.jform .row2,.jform .ctm,.jform .jsend,.jform .jdone{max-width:560px;margin-left:auto;margin-right:auto;text-align:left}
+.jform .jsend{display:block;margin:28px auto 0;font-family:var(--mark),Garamond,serif;letter-spacing:.2em;text-transform:uppercase;font-size:15px}
+</style>
 </head>
 <body class="">
 <canvas id="art" aria-hidden="true"></canvas>
@@ -277,6 +286,7 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 <div class="join" id="join" role="dialog" aria-modal="true" aria-labelledby="joinT" hidden>
   <div class="jbar"><a class="back" href="#home">&larr; Back</a><span class="mark jmark" aria-hidden="true">FJAKA</span><span></span></div>
   <form class="jform" novalidate>
+    <figure class="relief" aria-hidden="true"><canvas id="relief"></canvas></figure>
     <h2 id="joinT">Great neighbours never show up empty handed.</h2>
     <p class="jlead">Help build our vision and get an analog device that grows with our community.</p>
     <div class="row2"><label>First name<input name="first" autocomplete="given-name" required></label><label>Surname<input name="last" autocomplete="family-name" required></label></div>
@@ -1069,8 +1079,131 @@ document.getElementById("pick").addEventListener("change",e=>{const f=e.target.f
 addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(film.classList.contains("on"))closeFilm();else if(openPanel)closeP();else if(!join.hidden)closeJoin()});
 /* the commit-to-move page: its own full screen, reached at #join so it can be linked to */
 const join=document.getElementById("join"),jf=join.querySelector("form");let joinFrom=0;
-function openJoin(){if(!join.hidden)return;joinFrom=scrollY;join.hidden=false;requestAnimationFrame(()=>join.classList.add("on"));paused=true;document.documentElement.style.overflow="hidden";setTimeout(()=>jf.elements.first.focus({preventScroll:true}),350)}
-function closeJoin(){join.classList.remove("on");document.documentElement.style.overflow="";paused=false;setTimeout(()=>{join.hidden=true},450);if(location.hash==="#join")history.replaceState(null,"",location.pathname+location.search);scrollTo(0,joinFrom)}
+/* the relief on the sign-up page: the handshake from the hero, caught at its firmest moment and framed like a carved panel; it shimmers like the rest of the drawing */
+ /* the present: closed, then the ribbon unties, the lid lifts away and a letter and a little counter rise out. S={rib,lid,rev,cnt} all 0..1 except cnt */
+ function gift(g,cx,cy,w,h,b,u,S){const R=q=>hash(q*1.731+b*.37+7),cl=v=>Math.max(0,Math.min(1,v)),E=v=>{v=cl(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2};
+  g.strokeStyle=INK;g.fillStyle=INK;g.lineCap="round";g.lineJoin="round";
+  const x0=cx-w/2,x1=cx+w/2,yT=cy-h*.36,yB=cy+h*.64,ins=w*.09,dep=h*.24,yK=yT-dep,bx0=x0+ins,bx1=x1-ins,rw=w*.075;
+  const poly=P=>{g.beginPath();g.moveTo(P[0][0],P[0][1]);P.slice(1).forEach(p=>g.lineTo(p[0],p[1]));g.closePath()};
+  const dot=(x,y,a,s=.9)=>{g.globalAlpha=a;g.fillRect(x,y,u*s,u*s)};
+  const L=(P,wd,a,sd)=>{if(a<=.01)return;sk(g,P,wd*u,a,sd,.6*u)};
+  const blank=P=>{g.globalAlpha=1;g.fillStyle=BG;poly(P);g.fill();g.fillStyle=INK};
+  const inPoly=(P,n,f,sd)=>{let a=1e9,c=-1e9,d=1e9,e=-1e9;P.forEach(p=>{a=Math.min(a,p[0]);c=Math.max(c,p[0]);d=Math.min(d,p[1]);e=Math.max(e,p[1])});poly(P);for(let q=0;q<n;q++){const x=a+R(q+sd)*(c-a),y=d+R(q+sd+.5)*(e-d);if(g.isPointInPath(x,y))f(x,y,(x-a)/(c-a||1),(y-d)/(e-d||1),q)}};
+  const seg=(A,B,wd,a,sd)=>L([A,[(A[0]+B[0])/2,(A[1]+B[1])/2],B],wd,a,sd),edges=(P,wd,a,sd)=>P.forEach((p,i)=>seg(p,P[(i+1)%P.length],wd,a,sd+i*2));
+  const strip=(pts,hw,al,sd,tw)=>{if(al<=.01||pts.length<2)return;const Lp=[],Rp=[];let len=0;pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],c=pts[Math.min(pts.length-1,i+1)],dx=c[0]-a[0],dy=c[1]-a[1],m=Math.hypot(dx,dy)||1,k=hw*(tw?tw(i/(pts.length-1)):1);if(i)len+=Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]);Lp.push([p[0]-dy/m*k,p[1]+dx/m*k]);Rp.push([p[0]+dy/m*k,p[1]-dx/m*k])});
+   const P=[...Lp,...Rp.slice().reverse()];g.globalAlpha=al;g.fillStyle=BG;poly(P);g.fill();g.fillStyle=INK;inPoly(P,Math.round(len*hw*2/(4*u*u)),(x,y)=>{if(R(x*.9+y*.4)<.7)dot(x,y,(.35+.45*R(x*3+y))*al)},sd);L(Lp,.8,.75*al,sd);L(Rp,.8,.75*al,sd+1);seg(Lp[Lp.length-1],Rp[Rp.length-1],.8,.7*al,sd+2)};
+  /* festive wrapping paper: little snowflakes, stars and dots, hand drawn */
+  const flake=(x,y,r,sd)=>{for(let k=0;k<6;k++){const a=k/6*TAU+.26,ca=Math.cos(a),sa=Math.sin(a),ex=x+ca*r,ey=y+sa*r;seg([x,y],[ex,ey],.7,.7,sd+k);const mx=x+ca*r*.55,my=y+sa*r*.55;[-1,1].forEach((q,j)=>{const b2=a+q*.75;seg([mx,my],[mx+Math.cos(b2)*r*.32,my+Math.sin(b2)*r*.32],.55,.6,sd+k*3+j)})}};
+  const star=(x,y,r,sd)=>{const P=[];for(let k=0;k<10;k++){const a=k/10*TAU-Math.PI/2,rr=k%2?r*.42:r;P.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr])}edges(P,.65,.7,sd)};
+  const wrap=(P,x0,y0,x1,y1,cs,sd)=>{g.save();poly(P);g.clip();let i=0;for(let y=y0+cs*.5;y<y1+cs;y+=cs*.85,i++)for(let x=x0+(i%2?cs*.5:0);x<x1+cs;x+=cs){const j=Math.round(x*.37+y*.71),ox=(hash(j)-.5)*cs*.25,oy=(hash(j+3)-.5)*cs*.25,k=(Math.round(x/cs)+i)%3;if(k===0)flake(x+ox,y+oy,cs*.24,700+j%50);else if(k===1)star(x+ox,y+oy,cs*.15,760+j%50);else{g.globalAlpha=.7;g.beginPath();g.arc(x+ox,y+oy,u*1.4,0,TAU);g.fill()}}g.restore()};
+  const rib=cl(S.rib),pB=E(rib/.35),fb=1-E((rib-.3)/.4),fv=1-E((rib-.55)/.25),cr=E((rib-.42)/.4),pull=E((rib-.1)/.9),fadeP=1-cl((rib-.86)/.14),lt=E((rib-.08)/.42),lid=E(S.lid),rev=cl(S.rev);
+  const top=[[x0,yT],[x1,yT],[bx1,yK],[bx0,yK]],front=[[x0,yT],[x1,yT],[x1,yB],[x0,yB]];
+  blank([[x0,yB],[x0,yT],[bx0,yK],[bx1,yK],[x1,yT],[x1,yB]]);
+  /* inside of the box, seen once the lid is off */
+  if(lid>0){inPoly(top,Math.round(w*dep/(3*u*u)),(x,y,fx,fy)=>{if(R(x*.13+y*.07)<.35+.4*fy)dot(x,y,.35+.35*R(x+y))},61);
+   L([[bx0,yK],[bx0+ins*.3,yK+dep*.55],[bx1-ins*.3,yK+dep*.55],[bx1,yK]],.7,.55,500+b)}
+  /* what's inside, rising out */
+  if(rev>0){const e1=E(rev/.8),e2=E((rev-.2)/.8);
+   /* a handwritten letter, folded once, tilted toward the person */
+   {const lw=w*.5,lh=w*.35,lx=cx-w*.23,ly=lerp(yT+h*.5,yT-h*.48,e1),an=-.16*e1;g.save();g.translate(lx,ly);g.rotate(an);
+    const P=[[-lw/2,-lh/2],[lw/2-lw*.1,-lh/2],[lw/2,-lh/2+lw*.1],[lw/2,lh/2],[-lw/2,lh/2]];blank(P);
+    inPoly(P,Math.round(lw*lh/(30*u*u)),(x,y,fx,fy)=>dot(x,y,.15+.25*fy),71);
+    edges(P,1.2,.85,510+b);L([[lw/2-lw*.1,-lh/2],[lw/2-lw*.1,-lh/2+lw*.1],[lw/2,-lh/2+lw*.1]],.8,.6,512+b);
+    L([[-lw/2,0],[lw/2,0]],.6,.35,514+b);
+    for(let k=0;k<6;k++){const y=-lh/2+lh*(.18+k*.13)+(k>2?lh*.04:0),x2=lw*(k===5?.05:.36-.08*R(k+3)),P2=[];for(let j=0;j<=14;j++){const x=-lw*.38+(x2+lw*.38)*j/14;P2.push([x,y+Math.sin(j*1.9+k*2.3)*lh*.022+(R(j+k*20)-.5)*lh*.015])}L(P2,.65,.6,520+k*3+b)}
+    L([[lw*.12,lh*.38],[lw*.2,lh*.33],[lw*.27,lh*.39],[lw*.34,lh*.34]],.8,.7,540+b);g.restore()}
+   /* a pocket counter: brass-like body, number wheels in a window, a press button and a key ring */
+   {const dw=w*.36,dh=w*.3,dx=cx+w*.27,dyy=lerp(yT+h*.6,yT-h*.34,e2),an=.14*e2;S._cx=dx;S._cy=dyy-dh*.5;g.save();g.translate(dx,dyy);g.rotate(an);
+    const rr=dh*.22,P=[];for(let s=0;s<=40;s++){const a=s/40*TAU,ca=Math.cos(a),sa=Math.sin(a),px=Math.sign(ca)*(dw/2-rr)+ca*rr,py=Math.sign(sa)*(dh/2-rr)+sa*rr;P.push([px,py])}
+    /* ring and button above */
+    g.globalAlpha=1;g.fillStyle=BG;g.fillRect(-dw*.1,-dh/2-dh*.16,dw*.2,dh*.18);g.fillStyle=INK;L([[-dw*.1,-dh/2],[-dw*.1,-dh/2-dh*.14],[dw*.1,-dh/2-dh*.14],[dw*.1,-dh/2]],1,.8,550+b);
+    const RG=[];for(let s=0;s<=18;s++){const a=s/18*TAU;RG.push([-dw/2-dh*.06+Math.cos(a)*dh*.13,-dh*.18+Math.sin(a)*dh*.13])}L(RG,1,.75,552+b);
+    blank(P);inPoly(P,Math.round(dw*dh/(6*u*u)),(x,y,fx,fy)=>{if(R(x*.31+y*.17)<.15+.55*fy*fy+.2*fx)dot(x,y,.3+.4*R(x-y))},81);
+    L([...P,P[0]],1.4,.9,556+b);
+    const ww=dw*.68,wh=dh*.36,wy=-dh*.06;g.globalAlpha=1;g.fillStyle=BG;g.fillRect(-ww/2,wy-wh/2,ww,wh);g.fillStyle=INK;
+    edges([[-ww/2,wy-wh/2],[ww/2,wy-wh/2],[ww/2,wy+wh/2],[-ww/2,wy+wh/2]],1.1,.85,560+b);
+    const num=String(Math.floor(S.cnt)).padStart(4,"0");g.font=`600 ${Math.round(wh*.7)}px "EB Garamond",Georgia,serif`;g.textAlign="center";g.textBaseline="middle";
+    for(let k=0;k<4;k++){const xk=-ww/2+ww*(k+.5)/4;if(k)L([[-ww/2+ww*k/4,wy-wh/2],[-ww/2+ww*k/4,wy+wh/2]],.6,.5,562+k+b);g.globalAlpha=.85;g.fillText(num[k],xk,wy+wh*.04)}
+    g.globalAlpha=.8;g.font=`500 ${Math.max(6*u,Math.round(dh*.13))}px "Inter Tight",Arial,sans-serif`;g.fillText("m e m b e r s",0,dh*.29);
+    g.restore()}}
+  /* front of the box */
+  blank(front);inPoly(front,Math.round(w*h/(16*u*u)),(x,y,fx,fy)=>{if(R(x*.21+y*.11)<(.15+.55*fy*fy+.25*fx)*.55)dot(x,y,.25+.4*R(x+y*3))},91);wrap(front,x0,yT,x1,yB,w*.2,0);
+  /* ribbon down the front: slides off and fades as it unties */
+  if(fb>0){const yb=yT+(yB-yT)*fb;blank([[cx-rw,yT],[cx+rw,yT],[cx+rw,yb],[cx-rw,yb]]);inPoly([[cx-rw,yT],[cx+rw,yT],[cx+rw,yb],[cx-rw,yb]],Math.round(rw*2*(yb-yT)/(5*u*u)),(x,y)=>{if(R(x+y*.7)<.75)dot(x,y,.35+.45*R(x*3+y))},101);
+   [-1,1].forEach((sg,i)=>L([[cx+sg*rw,yT],[cx+sg*rw,(yT+yb)/2],[cx+sg*rw,yb]],.8,.7,300+i+b));L([[cx-rw,yb],[cx,yb+rw*.35*(1-fb)],[cx+rw,yb]],.8,.7,304+b)}
+  for(let r=0;r<2;r++){const al=r?.45:.9,wd=r?.7:1.5;L([[x0,yT],[x0,(yT+yB)/2],[x0,yB]],wd,al,340+r*9+b);L([[x1,yT],[x1,(yT+yB)/2],[x1,yB]],wd,al,342+r*9+b);L([[x0,yB],[cx,yB],[x1,yB]],wd,al,344+r*9+b);L([[x0,yT],[cx,yT],[x1,yT]],wd,al,346+r*9+b)}
+  if(lid>0)for(let r=0;r<2;r++){const al=r?.45:.9,wd=r?.7:1.4;L([[x0,yT],[bx0,yK]],wd,al,348+r*9+b);L([[x1,yT],[bx1,yK]],wd,al,350+r*9+b);L([[bx0,yK],[cx,yK],[bx1,yK]],wd*.8,al*.8,352+r*9+b)}
+  /* the lid: sits on top, then lifts, swings right and fades away */
+  const la=1-cl((lid-.55)/.45);if(la>0){const ov=w*.03,skH=h*.13,lc=[cx,yT];g.save();g.translate(lc[0]+w*.55*lid,lc[1]-h*.5*Math.sin(lid*Math.PI*.6));g.rotate(.5*lid);g.globalAlpha=1;
+   const X0=x0-ov-cx,X1=x1+ov-cx,LT=[[X0,0],[X1,0],[X1-ins-ov*.5,-dep-ov*.3],[X0+ins+ov*.5,-dep-ov*.3]],LS=[[X0,0],[X1,0],[X1,skH],[X0,skH]];
+   const A=a=>a*la;g.globalAlpha=la;g.fillStyle=BG;poly([[X0,skH],[X0,0],LT[3],LT[2],[X1,0],[X1,skH]]);g.fill();g.fillStyle=INK;
+   inPoly(LT,Math.round(w*dep/(28*u*u)),(x,y,fx,fy)=>{if(R(x+y)<.3+.3*(1-fy))dot(x,y,A(.2+.3*R(x*2)))},111);
+   inPoly(LS,Math.round(w*skH/(10*u*u)),(x,y,fx,fy)=>{if(R(x*.5+y)<.3+.4*fy+.2*fx)dot(x,y,A(.3+.35*R(y*2)))},121);if(la>.5)wrap(LS,X0,-skH*.45,X1,skH,w*.13,1);
+   for(let r=0;r<2;r++){const al=A(r?.45:.9),wd=r?.7:1.4;L([[X0,skH],[X1,skH]],wd,al,600+r*7+b);L([[X0,0],[X1,0]],wd,al,601+r*7+b);L([[X0,0],[X0,skH]],wd,al,602+r*7+b);L([[X1,0],[X1,skH]],wd,al,603+r*7+b);L([[X0,0],LT[3]],wd,al,604+r*7+b);L([[X1,0],LT[2]],wd,al,605+r*7+b);L([LT[3],[0,LT[3][1]],LT[2]],wd*.8,al*.8,606+r*7+b)}
+   /* ribbon on the lid: everything slides toward the knot as the long end is pulled away */
+   const ky=-dep*.5,lw=w*.24,lh=h*.22;
+   if(fv>0){const y0=lerp(ky,-dep,fv),y1=lerp(ky,skH,fv);g.globalAlpha=la;g.fillStyle=BG;poly([[-rw,y1],[rw,y1],[rw*.88,y0],[-rw*.88,y0]]);g.fill();g.fillStyle=INK;inPoly([[-rw,y1],[rw,y1],[rw*.88,y0],[-rw*.88,y0]],Math.round(rw*2*Math.abs(y1-y0)/(5*u*u)),(x,y)=>{if(R(x+y)<.7)dot(x,y,A(.35+.4*R(x*5)))},131);[-1,1].forEach((sg,i)=>L([[sg*rw,y1],[sg*rw,ky],[sg*rw*.88,y0]],.8,A(.7),610+i+b))}
+   if(cr<1){const xa=lerp(X0+ins*.5,0,cr),xb=lerp(X1-ins*.5,0,cr);inPoly([[xa,ky-rw*.55],[xb,ky-rw*.55],[xb,ky+rw*.55],[xa,ky+rw*.55]],Math.round((xb-xa)*rw/(5*u*u)),(x,y)=>{if(R(x*.7+y)<.6)dot(x,y,A(.35+.4*R(y*5)))},141);[-1,1].forEach((sg,i)=>L([[xa,ky+sg*rw*.55],[0,ky+sg*rw*.55],[xb,ky+sg*rw*.55]],.7,A(.6),612+i+b))}
+   /* the short tail drops and slips away */
+   if(lt<1){const T=[[0,ky],[-lw*.2-lt*w*.04,ky+lh*.7+lt*h*.25],[-lw*.36-lt*w*.08,ky+lh*1.3+lt*h*.6]];strip(T,rw*.75,A(1-lt),161)}
+   /* the long end is pulled up and away, twisting as it goes, and the ribbon runs out after it */
+   {const N=26,len=w*(.2+.95*pull),a0=lerp(.95,-.32,E(pull*1.4)),T=[];for(let j=0;j<=N;j++){const t=j/N,dx=Math.cos(a0),dy=Math.sin(a0),wv=Math.sin(t*Math.PI*2.4-rib*9)*w*.055*t*(.3+pull);T.push([dx*t*len-dy*wv+t*t*w*.08*pull,ky+dy*t*len+dx*wv-t*t*h*.12*pull])}
+    strip(T,rw*.8,A(fadeP),171,t=>.5+.5*Math.abs(Math.cos(t*4.2+rib*7)))}
+   /* bow loops collapse as the knot is pulled, then the knot itself slips */
+   const lw2=lw*(1-pB),lh2=lh*(1-pB)*(1+.25*Math.sin(rib*20)*(1-pB));
+   if(lw2>u*2){[-1,1].forEach((sg,i)=>{const P=[],tl=-.42-sg*.25*pB;for(let j=0;j<=20;j++){const a=j/20*Math.PI,lx=lw2*Math.sin(a)*(.9+.1*Math.sin(a)),ly=lh2*.55*Math.sin(2*a),rx=lx*Math.cos(tl)-ly*Math.sin(tl),ry=lx*Math.sin(tl)+ly*Math.cos(tl);P.push([sg*rx,ky+ry])}
+    g.globalAlpha=la;g.fillStyle=BG;poly(P);g.fill();g.fillStyle=INK;inPoly(P,Math.round(lw2*lh2/(5*u*u)),(x,y,fx,fy)=>{if(R(x+y*2)<.2+.5*fy)dot(x,y,A(.3+.4*R(x)))},151+i*5);L(P,1.2,A(.85),360+i+b)})}
+   const kr=rw*.8*(1-E((rib-.55)/.3));if(kr>u){g.globalAlpha=la;g.fillStyle=BG;g.beginPath();g.ellipse(0,ky,kr,kr*.8,0,0,TAU);g.fill();g.fillStyle=INK;const KP=[];for(let q=0;q<=12;q++){const a=q/12*TAU;KP.push([Math.cos(a)*kr,ky+Math.sin(a)*kr*.8])}L(KP,1.1,A(.85),380+b)}
+   g.restore()}
+  /* fingertips curling round the front corners: the person's on the left, the machine's (with joint lines) on the right */
+  [-1,1].forEach((sg,i)=>{const ex=sg<0?x0:x1,fy0=cy+h*.02,fl=w*.085;for(let f=0;f<4;f++){const fr=h*.05*(f===3?.82:1),y=fy0+f*h*.05*1.18,len=fl*[.92,1,.95,.75][f],tx=ex-sg*len;
+    const P=[[ex+sg*fr*.6,y-fr*.5],[tx+sg*fr*.5,y-fr*.55],[tx,y],[tx+sg*fr*.5,y+fr*.55],[ex+sg*fr*.6,y+fr*.5]];
+    g.globalAlpha=1;g.fillStyle=BG;g.beginPath();g.moveTo(P[0][0],P[0][1]);g.lineTo(P[1][0],P[1][1]);g.quadraticCurveTo(tx-sg*fr*.05,y,P[3][0],P[3][1]);g.lineTo(P[4][0],P[4][1]);g.closePath();g.fill();g.fillStyle=INK;
+    const n=Math.round(len*fr/(5*u*u));for(let q=0;q<n;q++){const s=R(q+51+f*3+i*17),t=R(q+52+f*3+i*17);const x=ex+sg*fr*.5-sg*s*(len+fr*.4),yy=y+(t-.5)*fr*.95;if(R(q+53)<.2+.5*Math.abs(t-.5)*2)dot(x,yy,.35+.4*R(q+54))}
+    L([P[0],P[1],[tx,y],P[3],P[4]],1.1,.85,390+f+i*10+b);
+    if(sg>0){L([[tx+fr*.9+len*.35,y-fr*.5],[tx+fr*.9+len*.35,y+fr*.5]],.8,.6,400+f+b);g.globalAlpha=.7;g.beginPath();g.arc(tx+fr*.9+len*.35,y,u*1.3,0,TAU);g.stroke()}
+    else L([[tx+len*.12+fr*.25,y-fr*.3],[tx+len*.08+fr*.2,y+fr*.25]],.6,.45,410+f+b)}});
+  /* confetti when the counter reaches 1200: bits of paper burst up from it, flutter and fall */
+  if(S.boom>0&&S._cx!==undefined){const t=S.boom,G=h*1.5;for(let i=0;i<130;i++){const a=-Math.PI/2+(hash(i*3.1)-.5)*2.9,v=h*(.55+1.0*hash(i*5.7)),dr=2.4+hash(i*1.9)*1.2,tt=Math.min(t,dr);
+    const x=S._cx+Math.cos(a)*v*tt*(1-tt*.25)+Math.sin(tt*6+i)*w*.02*tt,y=S._cy+Math.sin(a)*v*tt+.5*G*tt*tt*(.55+.3*hash(i*2.3)),al=1-Math.max(0,(t-dr*.6)/(dr*.4));if(al<=0)continue;
+    const sz=w*(.022+.026*hash(i*4.4)),rot=t*(4+6*hash(i*6.6))+i,kind=i%4;g.save();g.translate(x,y);g.rotate(rot);g.globalAlpha=Math.min(1,al);const col=["#e8792b","#f2a03d","#d9542b","#f5b862","#e8792b"][i%5];g.fillStyle=col;g.strokeStyle=col;
+    if(kind===0){g.fillRect(-sz/2,-sz*.18*Math.abs(Math.cos(rot*1.3)),sz,sz*.36*Math.abs(Math.cos(rot*1.3))+u*.6)}
+    else if(kind===1){g.lineWidth=.9*u;g.strokeRect(-sz/2,-sz*.3,sz,sz*.6*Math.abs(Math.cos(rot)))}
+    else if(kind===2){g.beginPath();g.arc(0,0,sz*.22,0,TAU);g.fill()}
+    else{g.lineWidth=.9*u;g.beginPath();for(let k=0;k<=8;k++){const q=k/8;k?g.lineTo(-sz*.6+q*sz*1.2,Math.sin(q*TAU)*sz*.25):g.moveTo(-sz*.6,0)}g.stroke()}
+    g.restore()}g.fillStyle=INK;g.strokeStyle=INK}
+  g.globalAlpha=1}
+const RELIEF=(()=>{const cv2=document.getElementById("relief");if(!cv2)return null;let frames=[],key="",raf=0,t0=0,geo=null,lastDraw=0;
+ function capture(){const k=W+"x"+H+"@"+dpr;if(k===key&&frames.length)return;key=k;frames=[];
+  const Kh=Math.min(W/1180,H/660),hs=Kh*.74,cw=1180*Kh*.92,ch=cw*.46,cx=W/2,cy=H*.45+10*hs,sx=Math.round((cx-cw/2)*dpr),sy=Math.round((cy-ch*.52)*dpr),PW=Math.round(cw*dpr),PH2=Math.round(ch*dpr);
+  const real=drawShake2;
+  for(let b=0;b<3;b++){
+   /* draw the hero twice, with and without the hands, and keep only what the hands add: just the arms, no sun or horizon */
+   const grab=()=>{ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);heroDraw(PH.CURL+1.5,now,b);ctx.restore();return ctx.getImageData(sx,sy,PW,PH2)};
+   const withH=grab();drawShake2=function(){};const noH=grab();drawShake2=real;
+   const A=withH.data,B=noH.data,bg=[246,243,236];for(let i=0;i<A.length;i+=4){if(Math.abs(A[i]-B[i])+Math.abs(A[i+1]-B[i+1])+Math.abs(A[i+2]-B[i+2])<10){A[i]=bg[0];A[i+1]=bg[1];A[i+2]=bg[2];A[i+3]=255}}
+   const c=document.createElement("canvas"),pad=Math.round(PW*.04);c.width=PW+pad*2;c.height=PH2+pad*2;const g=c.getContext("2d");g.fillStyle=BG;g.fillRect(0,0,c.width,c.height);
+   g.putImageData(withH,pad,pad);
+   g.fillStyle=INK;const n=Math.round(c.width*c.height/260);for(let q=0;q<n;q++){const x=hash(q*1.37+b*.1)*c.width,y=hash(q*2.91+b*.2)*c.height,e=Math.min(x,c.width-x,y,c.height-y)/(pad*2.2);if(hash(q*5.3)<Math.max(0,1-e)*.9){g.globalAlpha=.3+.5*hash(q*7.7);g.fillRect(x,y,dpr*.9,dpr*.9)}}
+   g.globalAlpha=1;g.strokeStyle=INK;const L=(x1,y1,x2,y2,w,al,sd)=>sk(g,[[x1,y1],[(x1+x2)/2+(hash(sd)-.5)*2*dpr,(y1+y2)/2+(hash(sd+1)-.5)*2*dpr],[x2,y2]],w,al,sd,.5*dpr);
+   [[pad*.35,1.6*dpr,.95],[pad*.7,.7*dpr,.5]].forEach(([m,w,al],jx)=>{const X1=m,Y1=m,X2=c.width-m,Y2=c.height-m,sd=960+jx*10+b;L(X1,Y1,X2,Y1,w,al,sd);L(X2,Y1,X2,Y2,w,al,sd+2);L(X2,Y2,X1,Y2,w,al,sd+4);L(X1,Y2,X1,Y1,w,al,sd+6)});
+   /* a carved title set into the top of the frame */
+   {const txt="HOUSE WARMING!",fs=Math.round(pad*.62),sp=fs*.32;g.font=`600 ${fs}px "EB Garamond",Georgia,serif`;g.textBaseline="middle";g.textAlign="left";
+    const ws=[...txt].map(ch=>g.measureText(ch).width),tw=ws.reduce((x,y)=>x+y,0)+sp*(txt.length-1),ty=pad*.53,tx=(c.width-tw)/2,m=fs*1.1;
+    g.globalAlpha=1;g.fillStyle=BG;g.fillRect(tx-m,ty-fs*.75,tw+m*2,fs*1.5);g.fillStyle=INK;g.globalAlpha=.92;let x=tx;[...txt].forEach((ch,i)=>{g.fillText(ch,x,ty+fs*.06);x+=ws[i]+sp});
+    [-1,1].forEach((sg,i)=>{const x0=sg<0?tx-m*.75:tx+tw+m*.75;g.globalAlpha=.8;g.beginPath();g.arc(x0,ty,dpr*1.6,0,TAU);g.fill()})}
+   frames.push(c)}
+  ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);ctx.restore();
+  geo={cx:frames[0].width/2,cy:Math.round(PW*.04)+PH2*.47,w:PW*.25,h:PH2*.4}}
+ /* timeline in seconds: closed, ribbon unties, lid lifts away, letter and counter rise, then the counter ticks up and it stays open */
+ function state(s){const c=v=>Math.max(0,Math.min(1,v));return{rib:c((s-1.2)/3.2),lid:c((s-4.6)/1.8),rev:c((s-6)/2.2),cnt:1140+Math.min(60,Math.max(0,Math.floor((s-8.4)/.05))),boom:Math.max(0,s-11.45)}}
+ function draw(s){const b=reduce?0:Math.floor(s/.17)%3,c=frames[b];if(cv2.width!==c.width)cv2.width=c.width;if(cv2.height!==c.height)cv2.height=c.height;const g=cv2.getContext("2d");g.globalAlpha=1;g.drawImage(c,0,0);gift(g,geo.cx,geo.cy,geo.w,geo.h,b,dpr,state(s))}
+ function loop(ts){raf=requestAnimationFrame(loop);if(ts-lastDraw<1000/30)return;lastDraw=ts;draw(Math.max(0,(ts-t0)/1000))}
+ return{start(){capture();cancelAnimationFrame(raf);if(reduce){draw(99);return}t0=performance.now();lastDraw=0;draw(0);raf=requestAnimationFrame(loop)},stop(){cancelAnimationFrame(raf)}}})();
+
+
+function openJoin(){if(!join.hidden)return;RELIEF&&RELIEF.start();joinFrom=scrollY;join.hidden=false;requestAnimationFrame(()=>join.classList.add("on"));paused=true;document.documentElement.style.overflow="hidden";setTimeout(()=>jf.elements.first.focus({preventScroll:true}),350)}
+function closeJoin(){RELIEF&&RELIEF.stop();join.classList.remove("on");document.documentElement.style.overflow="";paused=false;setTimeout(()=>{join.hidden=true},450);if(location.hash==="#join")history.replaceState(null,"",location.pathname+location.search);scrollTo(0,joinFrom)}
 document.querySelectorAll('a[href="#join"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();history.pushState(null,"","#join");openJoin()}));
 join.querySelector(".back").addEventListener("click",e=>{e.preventDefault();closeJoin()});
 addEventListener("popstate",()=>{location.hash==="#join"?openJoin():(!join.hidden&&closeJoin())});if(location.hash==="#join")openJoin();
