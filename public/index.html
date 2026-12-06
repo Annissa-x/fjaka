@@ -1196,7 +1196,7 @@ const RELIEF=(()=>{const cv2=document.getElementById("relief");if(!cv2)return nu
   ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);ctx.restore();
   geo={cx:frames[0].width/2,cy:Math.round(PW*.04)+PH2*.47,w:PW*.25,h:PH2*.4}}
  /* timeline in seconds: closed, ribbon unties, lid lifts away, letter and counter rise, then the counter ticks up and it stays open */
- function state(s){const c=v=>Math.max(0,Math.min(1,v));return{rib:c((s-1.2)/3.2),lid:c((s-4.6)/1.8),rev:c((s-6)/2.2),cnt:1140+Math.min(60,Math.max(0,Math.floor((s-8.4)/.05))),boom:Math.max(0,s-11.45)}}
+ function state(s){const c=v=>Math.max(0,Math.min(1,v));return{rib:c((s-1.2)/3.2),lid:c((s-4.6)/1.8),rev:c((s-6)/2.2),cnt:1140+Math.min(60,Math.max(0,Math.floor((s-8.4)/.05))),boom:0}}
  function draw(s){const b=reduce?0:Math.floor(s/.17)%3,c=frames[b];if(cv2.width!==c.width)cv2.width=c.width;if(cv2.height!==c.height)cv2.height=c.height;const g=cv2.getContext("2d");g.globalAlpha=1;g.drawImage(c,0,0);gift(g,geo.cx,geo.cy,geo.w,geo.h,b,dpr,state(s))}
  function loop(ts){raf=requestAnimationFrame(loop);if(ts-lastDraw<1000/30)return;lastDraw=ts;draw(Math.max(0,(ts-t0)/1000))}
  return{start(){capture();cancelAnimationFrame(raf);if(reduce){draw(99);return}t0=performance.now();lastDraw=0;draw(0);raf=requestAnimationFrame(loop)},stop(){cancelAnimationFrame(raf)}}})();
