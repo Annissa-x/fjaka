@@ -64,6 +64,27 @@ async function membershipPrice(stripe, env) {
   return { price, recurring: interval !== "once" };
 }
 
+// The form's country box is free text ("Spain", "UK", "es"), Stripe wants a two-letter code.
+const COUNTRY_ALIASES = { usa: "US", "united states of america": "US", america: "US", uk: "GB", england: "GB", scotland: "GB", wales: "GB", "great britain": "GB", taiwan: "TW", "republic of china": "TW", holland: "NL", korea: "KR", "south korea": "KR", uae: "AE", espana: "ES", "españa": "ES", deutschland: "DE", "hong kong sar": "HK", "hong kong": "HK", macau: "MO", macao: "MO", russia: "RU", vietnam: "VN", "czech republic": "CZ", turkey: "TR", "ivory coast": "CI" };
+let COUNTRY_NAMES;
+function countryCode(input) {
+  const t = clean(input, 100).toLowerCase().replace(/\./g, "");
+  if (!t) return "";
+  if (/^[a-z]{2}$/.test(t) && SHIP_COUNTRIES.includes(t.toUpperCase())) return t.toUpperCase();
+  if (COUNTRY_ALIASES[t]) return COUNTRY_ALIASES[t];
+  if (!COUNTRY_NAMES) {
+    COUNTRY_NAMES = {};
+    const dn = new Intl.DisplayNames(["en"], { type: "region" });
+    for (const c of SHIP_COUNTRIES) {
+      try {
+        const n = dn.of(c);
+        if (n && n !== c) COUNTRY_NAMES[n.toLowerCase()] = c;
+      } catch {}
+    }
+  }
+  return COUNTRY_NAMES[t] || "";
+}
+
 function randomLetters(n) {
   const a = "abcdefghijklmnopqrstuvwxyz";
   const b = crypto.getRandomValues(new Uint8Array(n));
@@ -93,14 +114,27 @@ async function createCheckout(request, env) {
 
   // One Stripe customer per sign-up holds the details from the form,
   // so the member list (with postal addresses) lives in the Stripe Dashboard.
+  // Postal address from the form, passed to Stripe so Checkout shows it already filled in.
+  const country = countryCode(f.country);
+  const address = {
+    line1: clean(f.address1, 200),
+    line2: clean(f.address2, 200),
+    city: clean(f.city, 100),
+    postal_code: clean(f.postcode, 20),
+    state: clean(f.region, 100),
+    country,
+  };
+  const hasAddress = Boolean(address.line1 && country);
+
   const customer = await stripe.customers.create({
     name: `${first} ${last}`,
     email,
     ...(phone && { phone }),
+    ...(hasAddress && { address, shipping: { name: `${first} ${last}`, address } }),
     metadata: {
       committed_to_move: "yes",
       source: "fjaka.city join form",
-      note_address: clean(f.address, 450),
+      ...(!hasAddress && clean(f.country) && { country_typed: clean(f.country, 100) }),
     },
   });
 

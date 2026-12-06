@@ -1076,7 +1076,7 @@ join.querySelector(".back").addEventListener("click",e=>{e.preventDefault();clos
 addEventListener("popstate",()=>{location.hash==="#join"?openJoin():(!join.hidden&&closeJoin())});if(location.hash==="#join")openJoin();
 jf.addEventListener("submit",e=>{e.preventDefault();const d=jf.querySelector(".jdone");if(!jf.checkValidity()){const bad=jf.querySelector(":invalid");bad.focus();d.textContent=bad.type==="checkbox"?"Tick the box to commit.":"Please fill in your name and email.";return}
  const el=jf.elements,btn=jf.querySelector(".jsend"),label=btn.textContent;btn.disabled=true;btn.textContent="Opening secure payment\u2026";d.textContent="";
- fetch("/api/checkout",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({first:el.first.value,last:el.last.value,email:el.email.value,cc:el.cc.value,phone:el.phone.value,address:el.address.value,ok:el.ok.checked})})
+ fetch("/api/checkout",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({first:el.first.value,last:el.last.value,email:el.email.value,cc:el.cc.value,phone:el.phone.value,address1:el.address1.value,address2:el.address2.value,city:el.city.value,postcode:el.postcode.value,region:el.region.value,country:el.country.value,ok:el.ok.checked})})
   .then(r=>r.json().then(j=>({ok:r.ok,j}))).then(({ok,j})=>{if(ok&&j.url){location.href=j.url;return}throw new Error(j.error||"")})
   .catch(err=>{btn.disabled=false;btn.textContent=label;d.textContent=err.message||"We couldn't reach the payment page. Please try again."})});
 /* back from Stripe Checkout: ?joined=<session id> means the payment went through */
