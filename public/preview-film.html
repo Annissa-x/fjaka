@@ -193,7 +193,7 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 .jform .jsend{display:block;margin:28px auto 0;font-family:var(--mark),Garamond,serif;letter-spacing:.2em;text-transform:uppercase;font-size:15px}
 .yt iframe{pointer-events:none}.lens.jp .still,#liveJp .cover{background:url(https://i.ytimg.com/vi/Is8U7W-IjmI/hqdefault_live.jpg) 50% 50%/175% auto no-repeat;filter:none;animation:none;inset:0}
 .lens.tw .still,#liveTw .cover{background:url(https://i.ytimg.com/vi/6kUEK3LVrro/hqdefault_live.jpg) 100% 72%/230% auto no-repeat;filter:none;animation:none;inset:0}
-.lens.playing .still,.film .live.playing .cover{opacity:0;transition:opacity 1.6s ease}
+.lens.playing .still,.film .live.playing .cover{opacity:0;transition:opacity 1.6s ease}.lens .still,.film .live .cover{transition:none}
 </style>
 </head>
 <body class="">
@@ -1289,17 +1289,17 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
 <script>
 /* "Our film": two live views, the fields of Azumino under the Northern Alps (Nagano) and Chishang's rice fields (Taitung). YouTube's own screens (title, logo, pause button) must never show:
    each player sits under a cover that lifts only after the video has been playing for a few seconds (YouTube's title fades by then), drops back at once if it stops, and the player is told to play again. Players are cropped and can't be clicked. */
-(function(){const q=new URLSearchParams(location.search).get("jp"),CAMS={Jp:/^[\w-]{11}$/.test(q||"")?q:"Is8U7W-IjmI",Tw:"6kUEK3LVrro"},all=[];
+(function(){const q=new URLSearchParams(location.search).get("jp"),CAMS={Jp:/^[\w-]{11}$/.test(q||"")?q:"-DDn7lAxR-8",Tw:"6kUEK3LVrro"},all=[];
  if(CAMS.Jp!=="Is8U7W-IjmI"){const u=`url(https://i.ytimg.com/vi/${CAMS.Jp}/hqdefault_live.jpg)`;const NAMES={"BSu2dUV9TdY":"Live from Biei, Hokkaido, toward the Tokachidake mountains","-DDn7lAxR-8":"Live from the grasslands of Kusasenri, Aso, Kumamoto","roNVuAMzr-A":"Live from the thatched village of Miyama, Kyoto"};if(NAMES[CAMS.Jp])document.getElementById("capJp").textContent=NAMES[CAMS.Jp];
  document.querySelectorAll(".lens.jp .still,#liveJp .cover").forEach(e=>{e.style.backgroundImage=u;e.style.backgroundPosition="100% 72%";e.style.backgroundSize="230% auto"})}
  /* each view shows a still at once; the live picture fades in once it has played for 4 s (YouTube's title is gone by then).
     Short stalls are ignored; the still only comes back if the camera has stopped for 6 s, and then it is told to play again. */
  const mk=(el,host,id)=>{const o={host,p:null,since:0,bad:0};o.p=new YT.Player(el,{host:"https://www.youtube-nocookie.com",videoId:id,width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},events:{
   onReady:e=>{e.target.mute();e.target.playVideo()},
-  onStateChange:e=>{if(e.data===1){if(!o.since)o.since=performance.now();o.bad=0}else if(!o.bad)o.bad=performance.now();if(e.data===2||e.data===0||e.data===5)setTimeout(()=>{try{o.p.playVideo()}catch(_){}},500)}}});all.push(o);return o};
+  onStateChange:e=>{if(e.data===1){if(!o.since)o.since=performance.now();o.bad=0}else{o.since=0;if(e.data!==3)host.classList.remove("playing")}if(e.data===2||e.data===0||e.data===5)setTimeout(()=>{try{o.p.playVideo()}catch(_){}},500)}}});all.push(o);return o};
  setInterval(()=>{const t=performance.now();for(const o of all){let st=-1;try{st=o.p.getPlayerState()}catch(_){continue}
   if(st===1){o.bad=0;if(!o.since)o.since=t;if(t-o.since>4000)o.host.classList.add("playing")}
-  else{if(!o.bad)o.bad=t;if(t-o.bad>6000){o.host.classList.remove("playing");o.since=0;if(st!==3)try{o.p.playVideo()}catch(_){}}}}},500);
+  else{o.since=0;if(st===3){if(!o.bad)o.bad=t;if(t-o.bad>3000)o.host.classList.remove("playing")}else{o.host.classList.remove("playing");o.bad=0;try{o.p.playVideo()}catch(_){}}}}},250);
  let filmMade=false;
  window.onYouTubeIframeAPIReady=()=>{mk("ytLensJp",document.getElementById("lens"),CAMS.Jp);mk("ytLensTw",document.getElementById("lensTw"),CAMS.Tw);
   document.querySelectorAll(".lens").forEach(L=>L.addEventListener("click",()=>{if(filmMade)return;filmMade=true;mk("ytFilmJp",document.getElementById("liveJp"),CAMS.Jp);mk("ytFilmTw",document.getElementById("liveTw"),CAMS.Tw)}))};

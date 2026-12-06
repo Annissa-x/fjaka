@@ -195,11 +195,28 @@ body{background:var(--sky)}
 @media(max-width:700px){.frame{inset:6px;border-radius:16px}}
 header.solid{background:transparent}
 header.solid .bar{background:#ffffffb0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:999px;padding:4px 18px;margin-top:2px}
-section.s{width:min(1160px,calc(100% - 40px));margin:0 auto 22vh;min-height:auto;padding:clamp(40px,7vh,80px) clamp(20px,4vw,60px);border-radius:26px;background:#ffffffc2;-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);box-shadow:0 30px 80px -30px #1c3d6a66,0 2px 0 #fff inset;
- transform:translateY(calc((1 - var(--p,1)) * 160px)) scale(calc(.86 + .14 * var(--p,1)));opacity:calc(.2 + .8 * var(--p,1));transform-origin:50% 0;will-change:transform,opacity}
+section.s{width:min(1160px,calc(100% - 40px));margin:0 auto 22vh;min-height:auto;padding:clamp(40px,7vh,80px) clamp(20px,4vw,60px);border-radius:26px;background:#f8fafd;-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);box-shadow:0 30px 80px -30px #1c3d6a66,0 2px 0 #fff inset;
+ transform:translateY(calc((1 - var(--p,1)) * 160px)) scale(calc(.86 + .14 * var(--p,1)));transform-origin:50% 0;will-change:transform,opacity}
 section.s#vision{margin-top:8vh}
 footer{position:relative;z-index:2}
 .w{opacity:.18;transition:opacity .35s ease}.w.on{opacity:1}
+
+/* stacking cards: each card sticks near the top and the next one slides up over it; the one underneath sinks back a little */
+section.s{position:sticky;top:var(--stick,90px);margin-bottom:12vh;transform:translateY(calc((1 - var(--p,1)) * 160px)) scale(calc((.86 + .14 * var(--p,1)) * (1 - .06 * var(--under,0))));filter:brightness(calc(1 - .12 * var(--under,0)))}
+#live .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,26px);margin-top:clamp(20px,4vh,40px)}
+#live figure{margin:0}
+#live figcaption{margin-top:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.cam{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#cfdcea}
+.cam .yt{position:absolute;inset:0;overflow:hidden;pointer-events:none}.cam .yt iframe{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.75);border:0;pointer-events:none}
+.cam .cover{position:absolute;inset:0;background-repeat:no-repeat}.cam.playing .cover{opacity:0;transition:opacity 1.6s ease}
+.cam.jp .cover{background-image:url(https://i.ytimg.com/vi/-DDn7lAxR-8/hqdefault_live.jpg);background-position:100% 72%;background-size:230% auto}
+.cam.tw .cover{background-image:url(https://i.ytimg.com/vi/6kUEK3LVrro/hqdefault_live.jpg);background-position:100% 72%;background-size:230% auto}
+.cam b{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:500;color:#fff;letter-spacing:.04em;text-shadow:0 1px 4px #0009;display:flex;align-items:center;gap:7px}
+.cam b::before{content:"";width:7px;height:7px;border-radius:50%;background:#e8792b;box-shadow:0 0 0 3px #e8792b44;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #e8792b00}}
+@media(max-width:700px){#live .duo{grid-template-columns:1fr}}
+section.s#field-notes{position:relative;top:0}
+footer{background:#f8fafd;width:min(1160px,calc(100% - 40px));margin:0 auto 30px;border-radius:26px;box-shadow:0 30px 80px -30px #1c3d6a66}
 </style>
 </head>
 <body class="">
@@ -250,6 +267,15 @@ footer{position:relative;z-index:2}
       <h3 class="r" style="--d:3">That frees us to go back to creating: building, growing, cooking, making, and enjoying the fruits of our own labour.</h3>
       <h3 class="r" style="--d:4">The AI isn’t off in a lab. It lives with us, and every step it takes is one we can see, question and shape. As it grows, we grow too.</h3>
     </div>
+  </div>
+</section>
+
+<section class="s" id="live" data-scene="1">
+  <div class="label">Live<i></i></div>
+  <h2>Right now, in the countryside.</h2>
+  <div class="duo">
+    <figure><div class="cam jp" data-cam="-DDn7lAxR-8"><div class="yt"><span></span></div><div class="cover"></div><b>Japan</b></div><figcaption>Live from the grasslands of Kusasenri, Aso, Kumamoto</figcaption></figure>
+    <figure><div class="cam tw" data-cam="6kUEK3LVrro"><div class="yt"><span></span></div><div class="cover"></div><b>Taiwan</b></div><figcaption>Live from the rice fields of Chishang, Taitung &middot; public camera by Taitung County</figcaption></figure>
   </div>
 </section>
 
@@ -1312,10 +1338,23 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
 /* PREVIEW: each section rises and grows into place as it comes up the screen, and its big line lights up word by word as you read down */
 (function(){const S=[...document.querySelectorAll("section.s")];
  const heads=S.map(sec=>{const h=sec.querySelector("h2");if(!h)return null;const ws=h.textContent.split(/\s+/).filter(Boolean);h.innerHTML=ws.map(w=>`<span class="w">${w}</span>`).join(" ");return [h,[...h.querySelectorAll(".w")]]});
- let req=0;const tick=()=>{req=0;const vh=innerHeight;S.forEach((sec,i)=>{const r=sec.getBoundingClientRect(),top=r.top+parseFloat(getComputedStyle(sec).getPropertyValue("--ty")||0);
+ let req=0;const tick=()=>{req=0;const vh=innerHeight;S.forEach((sec,i)=>{const r=sec.getBoundingClientRect();sec.style.setProperty("--stick",Math.min(90,vh-sec.offsetHeight-20)+"px");const nx=S[i+1];if(nx){const nr=nx.getBoundingClientRect();sec.style.setProperty("--under",Math.max(0,Math.min(1,(vh-nr.top)/vh)).toFixed(3))}else sec.style.setProperty("--under",0);
   const p=Math.max(0,Math.min(1,(vh*1.05-r.top)/(vh*.55)));sec.style.setProperty("--p",p.toFixed(3));
   const H=heads[i];if(H){const q=Math.max(0,Math.min(1,(vh*.85-r.top)/(vh*.5)));H[1].forEach((w,k)=>w.classList.toggle("on",k<Math.ceil(q*H[1].length)))}})};
  addEventListener("scroll",()=>{if(!req)req=requestAnimationFrame(tick)},{passive:true});addEventListener("resize",tick);tick()})();
+</script>
+<script>
+/* PREVIEW: the live card. Each camera shows a still at once; the live picture only shows once it has been playing for 4 s
+   (YouTube's title is gone by then). Whenever a camera is paused, ended or not started, the still covers it straight away, so YouTube's own screens never show. */
+(function(){const all=[];
+ const mk=host=>{const o={host,p:null,since:0,bad:0};o.p=new YT.Player(host.querySelector(".yt span"),{host:"https://www.youtube-nocookie.com",videoId:host.dataset.cam,width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},events:{
+  onReady:e=>{e.target.mute();e.target.playVideo()},
+  onStateChange:e=>{if(e.data===1){if(!o.since)o.since=performance.now();o.bad=0}else{o.since=0;if(e.data!==3)host.classList.remove("playing")}}}});all.push(o)};
+ setInterval(()=>{const t=performance.now();for(const o of all){let st=-1;try{st=o.p.getPlayerState()}catch(_){continue}
+  if(st===1){o.bad=0;if(!o.since)o.since=t;if(t-o.since>4000)o.host.classList.add("playing")}
+  else{o.since=0;if(st===3){if(!o.bad)o.bad=t;if(t-o.bad>3000)o.host.classList.remove("playing")}else{o.host.classList.remove("playing");o.bad=0;try{o.p.playVideo()}catch(_){}}}}},250);
+ window.onYouTubeIframeAPIReady=()=>document.querySelectorAll(".cam").forEach(mk);
+ const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t)})();
 </script>
 </body>
 </html>
