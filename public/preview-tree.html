@@ -238,6 +238,7 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 .grp .gl a:hover .ltr,.grp .gl .link:hover .ltr,.grp .gl a:focus-visible .ltr{transform:translateY(-3px)}
 .grp .gl a.on{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 @media(max-width:700px){.bar nav.groups{gap:0 14px}.grp .gh{font-size:12px}.grp .gl>*{font-size:16px!important}}
+.grove .tree.taken{cursor:default}.grove .tree.taken .tag{opacity:.9;font-weight:600}.grove .tree.taken .lift{transform:none!important}
 </style>
 </head>
 <body class="">
@@ -1373,7 +1374,7 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
  // ground lines with grass ticks
  [[30,302,1000],[100,562,1080]].forEach(([x0,y,x1])=>{const p=[];for(let x=x0;x<=x1;x+=20)p.push([x,y+(R()-.5)*2]);el("path",{d:wob(p),fill:"none",stroke:"#1d1b18","stroke-width":1.1,opacity:.7},svg);
   for(let k=0;k<26;k++){const x=x0+R()*(x1-x0);el("path",{d:`M${x} ${y}l${(R()-.5)*3} ${-3-R()*4}`,stroke:"#1d1b18","stroke-width":.8,opacity:.5},svg)}});
- const trees=[];
+ const trees=[],TAKEN={2:"Ingrid",4:"John",7:"Mabel",9:"Kenji"};
  SH.forEach((T,i)=>{const [cx,gy,sc]=POS[i];
   const g=el("g",{class:"tree",tabindex:0,role:"radio","aria-checked":"false","aria-label":`Tree ${i+1}`},null),lift=el("g",{class:"lift"},g);
   const s=sc,w=T.w*s,h=T.h*s,trunk=(T.n==="sapling"?20:T.n==="umbrella"?46:30)*s,top=gy-trunk;
@@ -1393,9 +1394,9 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
   const bx0=cx-w*.6,by0=ccy-h*.7,n=Math.round(w*h*.09);let dots="";
   for(let k=0;k<n*3&&dots.length<60000;k++){const x=bx0+R()*w*1.2,y=(T.pine?top-h*1.1:by0)+R()*h*1.4;if(!inside(x,y))continue;const sh=((x-cx)/w+(y-(T.pine?top-h/2:ccy))/h)+.35;if(R()>Math.max(.05,Math.min(.9,sh)))continue;const r=.55+R()*.6;dots+=`M${x.toFixed(1)} ${y.toFixed(1)}m-${r} 0a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 -${2*r} 0`}
   el("path",{d:dots,fill:"#1d1b18",opacity:.85},can);
-  const tag=el("text",{class:"tag",x:cx,y:gy+30,"text-anchor":"middle"},lift);tag.textContent=`No. ${i+1}`;
+  const tag=el("text",{class:"tag",x:cx,y:gy+30,"text-anchor":"middle"},lift);const taken=TAKEN[i+1];tag.textContent=taken||`No. ${i+1}`;if(taken){g.classList.add("taken");g.setAttribute("aria-disabled","true");g.setAttribute("aria-label",`Tree ${i+1}, already named ${taken}`)}
   svg.appendChild(g);trees.push({g,tag,i});
-  const choose=()=>{trees.forEach(t=>{t.g.classList.toggle("on",t===trees[i]);t.g.setAttribute("aria-checked",t===trees[i]);t.tag.textContent=t===trees[i]?(nIn.value.trim()||`No. ${t.i+1}`):`No. ${t.i+1}`});tIn.value=i+1;pick.textContent=`Tree No. ${i+1} is yours to name.`;nIn.focus({preventScroll:true})};
+  const choose=()=>{if(taken){pick.textContent=`This one is already called ${taken}. Pick another tree.`;return}trees.forEach(t=>{t.g.classList.toggle("on",t===trees[i]);t.g.setAttribute("aria-checked",t===trees[i]);if(!TAKEN[t.i+1])t.tag.textContent=t===trees[i]?(nIn.value.trim()||`No. ${t.i+1}`):`No. ${t.i+1}`});tIn.value=i+1;pick.textContent=`Tree No. ${i+1} is yours to name.`;nIn.focus({preventScroll:true})};
   g.addEventListener("click",choose);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose()}})});
  nIn.addEventListener("input",()=>{const t=trees.find(t=>t.g.classList.contains("on"));if(t)t.tag.textContent=nIn.value.trim()||`No. ${t.i+1}`});
  // a tree must be picked before checkout
