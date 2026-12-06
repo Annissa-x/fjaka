@@ -110,8 +110,8 @@ body.intro .snd{opacity:0;pointer-events:none}
 .jform h2{margin:0 0 14px;font-size:clamp(34px,4.6vw,54px);text-shadow:none}
 .jlead{margin:0 0 36px;opacity:.75;font-size:17px;line-height:1.5}
 .jform label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:24px}.jform .opt{text-transform:none;letter-spacing:0;opacity:.6}
-.jform input:not([type=checkbox]),.jform select{display:block;width:100%;margin-top:8px;font:inherit;font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink);background:transparent;border:1px solid #1a191740;border-radius:0;padding:13px 14px}
-.jform input:focus,.jform select:focus{outline:none;border-color:var(--ink)}
+.jform textarea,.jform input:not([type=checkbox]),.jform select{display:block;width:100%;margin-top:8px;font:inherit;font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink);background:transparent;border:1px solid #1a191740;border-radius:0;padding:13px 14px}
+.jform textarea{resize:vertical;min-height:84px}.jform input:focus,.jform select:focus,.jform textarea:focus{outline:none;border-color:var(--ink)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .tel{display:grid;grid-template-columns:110px 1fr;gap:8px}.tel select,.tel input{margin-top:8px}
 .ctm{border-top:1px solid #1a191740;padding-top:24px;margin-top:8px}.ctm h3{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}.ctm p{margin:0 0 18px;opacity:.75;line-height:1.55}
@@ -278,10 +278,11 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
   <div class="jbar"><a class="back" href="#home">&larr; Back</a><span class="mark jmark" aria-hidden="true">FJAKA</span><span></span></div>
   <form class="jform" novalidate>
     <h2 id="joinT">Good neighbours never show up empty handed.</h2>
-    <p class="jlead">Pledge your name to the people moving to FJAKA&rsquo;s first hub for $49, a simple place where we make things with our own hands, alongside self-improving AI.</p>
+    <p class="jlead">Pledge your name to the people moving to FJAKA&rsquo;s first hub for $49, a simple place where we make things with our own hands, alongside self-improving AI. Along with neighbour updates by physical mail, every month.</p>
     <div class="row2"><label>First name<input name="first" autocomplete="given-name" required></label><label>Surname<input name="last" autocomplete="family-name" required></label></div>
     <label>Email<input name="email" type="email" autocomplete="email" required></label>
     <label>Phone <span class="opt">(optional)</span><span class="tel"><select name="cc" aria-label="Country code"><option>+1</option><option>+44</option><option>+852</option><option>+65</option><option>+61</option><option>+86</option><option>+81</option><option>+82</option><option>+49</option><option>+33</option><option>+91</option><option>+971</option><option>Other</option></select><input name="phone" type="tel" autocomplete="tel-national"></span></label>
+    <label>Postal address <span class="opt">(for your monthly letters)</span><textarea name="address" rows="3" autocomplete="street-address"></textarea></label>
     <div class="ctm"><h3>Commitment to move</h3><p>Commit to moving to FJAKA once the first hub is ready. People who commit are the first to be offered a place.</p>
       <label class="chk"><input type="checkbox" name="ok" required><span>I commit to move to FJAKA.</span></label></div>
     <button class="jsend">Greet your neighbours</button>
