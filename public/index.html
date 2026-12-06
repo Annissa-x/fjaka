@@ -282,7 +282,10 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
     <div class="row2"><label>First name<input name="first" autocomplete="given-name" required></label><label>Surname<input name="last" autocomplete="family-name" required></label></div>
     <label>Email<input name="email" type="email" autocomplete="email" required></label>
     <label>Phone <span class="opt">(optional)</span><span class="tel"><select name="cc" aria-label="Country code"><option>+1</option><option>+44</option><option>+852</option><option>+65</option><option>+61</option><option>+86</option><option>+81</option><option>+82</option><option>+49</option><option>+33</option><option>+91</option><option>+971</option><option>Other</option></select><input name="phone" type="tel" autocomplete="tel-national"></span></label>
-    <label>Postal address <span class="opt">(for your monthly letters)</span><textarea name="address" rows="3" autocomplete="street-address"></textarea></label>
+    <label>Address line 1<input name="address1" autocomplete="address-line1"></label>
+    <label>Address line 2 <span class="opt">(optional)</span><input name="address2" autocomplete="address-line2"></label>
+    <div class="row2"><label>City<input name="city" autocomplete="address-level2"></label><label>Postcode<input name="postcode" autocomplete="postal-code"></label></div>
+    <div class="row2"><label>State / region <span class="opt">(optional)</span><input name="region" autocomplete="address-level1"></label><label>Country<input name="country" autocomplete="country-name"></label></div>
     <div class="ctm"><h3>Commitment to move</h3><p>Commit to moving to FJAKA once the first hub is ready. People who commit are the first to be offered a place.</p>
       <label class="chk"><input type="checkbox" name="ok" required><span>I commit to move to FJAKA.</span></label></div>
     <button class="jsend">Join us: $49</button>
