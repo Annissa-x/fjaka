@@ -171,7 +171,7 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 .film .ph{aspect-ratio:16/9;max-height:70vh;display:grid;place-items:center;border:1px dashed #fff5;padding:20px}
 .lens .yt,.film .yt{position:absolute;inset:0;overflow:hidden;pointer-events:none}.lens .yt iframe,.film .yt iframe{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.75);border:0;pointer-events:none}
 .lens .still{z-index:1;transition:none}.lens.playing .still{opacity:0;transition:opacity 1.2s}.lenses{display:flex;align-items:flex-end;gap:12px}.lenses .jp{margin-bottom:clamp(40px,6vw,80px);animation-delay:-4s}.lens b{font-size:10px}
-.film .live{position:relative;aspect-ratio:16/9;max-height:70vh;margin:0 auto;overflow:hidden;background:#000}.film .cover{position:absolute;inset:0;background:#0d0d0c}.film .live.playing .cover{opacity:0;transition:opacity 1.2s}.film .box{width:min(1300px,100%)}.film .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.film figure{margin:0}.film .duo .cap{font-size:11px;line-height:1.5}@media(max-width:700px){.film .duo{grid-template-columns:1fr;gap:14px}}
+.film .live{position:relative;aspect-ratio:16/9;max-height:70vh;margin:0 auto;overflow:hidden;background:#000}.film .cover{position:absolute;inset:0;background:#0d0d0c}.film .live.playing .cover{opacity:0;transition:opacity 1.2s}.film .box{width:min(1300px,100%)}.film .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.film figure{margin:0}.film .duo .cap{position:static;transform:none;opacity:.6;white-space:normal;text-shadow:none;font-family:inherit;font-style:normal;font-size:11px;line-height:1.5;margin:12px 0 0}@media(max-width:700px){.film .duo{grid-template-columns:1fr;gap:14px}}
 .film .cap{margin:14px 0 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
 .film label{display:inline-block;margin:18px 0 0;font-size:14px;cursor:pointer;border-bottom:1px solid #fff8;padding:10px 0}
 .film input{display:none}
@@ -217,7 +217,7 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
     <div class="ticks" id="ticks" role="group" aria-label="Scenes"></div>
   </div>
   <div class="copy">
-    <div class="lenses"><button class="lens jp" id="lens" aria-label="Watch the live view from Hokkaido"><span class="yt"><span id="ytLensJp"></span></span><span class="still"></span><b>Hokkaido</b></button><button class="lens tw" id="lensTw" aria-label="Watch the live view from Taiwan"><span class="yt"><span id="ytLensTw"></span></span><span class="still"></span><b>Taiwan</b></button></div>
+    <div class="lenses"><button class="lens jp" id="lens" aria-label="Watch the live view from Japan"><span class="yt"><span id="ytLensJp"></span></span><span class="still"></span><b>Japan</b></button><button class="lens tw" id="lensTw" aria-label="Watch the live view from Taiwan"><span class="yt"><span id="ytLensTw"></span></span><span class="still"></span><b>Taiwan</b></button></div>
   </div>
 </div></section>
 
@@ -308,7 +308,7 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
   <button class="x" aria-label="Close film">×</button>
   <div class="box">
     <div class="duo">
-      <figure><div class="live" id="liveJp"><div class="yt"><span id="ytFilmJp"></span></div><div class="cover"></div></div><p class="cap">Live from Niseko, Hokkaido, under Mount Yotei</p></figure>
+      <figure><div class="live" id="liveJp"><div class="yt"><span id="ytFilmJp"></span></div><div class="cover"></div></div><p class="cap">Live from the fields of Azumino, Nagano, under the Northern Alps</p></figure>
       <figure><div class="live" id="liveTw"><div class="yt"><span id="ytFilmTw"></span></div><div class="cover"></div></div><p class="cap">Live from the rice fields of Chishang, Taitung &middot; public camera by Taitung County</p></figure>
     </div>
     <div hidden><div id="ph"></div><video id="vid" playsinline></video><input type="file" id="pick"></div>
@@ -1284,12 +1284,12 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
 }
 </script>
 <script>
-/* "Our film": two live views, Niseko under Mount Yotei (Hokkaido) and Chishang's rice fields (Taitung). YouTube's own screens (title, logo, pause button) must never show:
+/* "Our film": two live views, the fields of Azumino under the Northern Alps (Nagano) and Chishang's rice fields (Taitung). YouTube's own screens (title, logo, pause button) must never show:
    each player sits under a cover that lifts only after the video has been playing for a few seconds (YouTube's title fades by then), drops back at once if it stops, and the player is told to play again. Players are cropped and can't be clicked. */
-(function(){const CAMS={Jp:"hyUyoQeqd7U",Tw:"6kUEK3LVrro"},all=[];
+(function(){const CAMS={Jp:"Is8U7W-IjmI",Tw:"6kUEK3LVrro"},all=[];
  const mk=(el,host,id)=>{const o={host,p:null,t:0};o.p=new YT.Player(el,{host:"https://www.youtube-nocookie.com",videoId:id,width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},events:{
   onReady:e=>{e.target.mute();e.target.playVideo()},
-  onStateChange:e=>{clearTimeout(o.t);if(e.data===1){o.t=setTimeout(()=>{try{if(o.p.getPlayerState()===1)host.classList.add("playing")}catch(_){}} ,3500)}else{host.classList.remove("playing");if(e.data!==3)setTimeout(()=>{try{o.p.mute();o.p.playVideo()}catch(_){}} ,400)}},
+  onStateChange:e=>{clearTimeout(o.t);if(e.data===1){o.t=setTimeout(()=>{try{if(o.p.getPlayerState()===1)host.classList.add("playing")}catch(_){}} ,6500)}else{host.classList.remove("playing");if(e.data!==3)setTimeout(()=>{try{o.p.mute();o.p.playVideo()}catch(_){}} ,400)}},
   onError:()=>host.classList.remove("playing")}});all.push(o);return o};
  setInterval(()=>{if(document.hidden)return;for(const o of all){try{const s=o.p.getPlayerState();if(s!==1){o.host.classList.remove("playing");if(s!==3)o.p.playVideo()}}catch(_){}}},2000);
  document.addEventListener("visibilitychange",()=>{if(document.hidden)for(const o of all)o.host.classList.remove("playing")});
