@@ -1185,11 +1185,6 @@ const RELIEF=(()=>{const cv2=document.getElementById("relief");if(!cv2)return nu
    g.fillStyle=INK;const n=Math.round(c.width*c.height/260);for(let q=0;q<n;q++){const x=hash(q*1.37+b*.1)*c.width,y=hash(q*2.91+b*.2)*c.height,e=Math.min(x,c.width-x,y,c.height-y)/(pad*2.2);if(hash(q*5.3)<Math.max(0,1-e)*.9){g.globalAlpha=.3+.5*hash(q*7.7);g.fillRect(x,y,dpr*.9,dpr*.9)}}
    g.globalAlpha=1;g.strokeStyle=INK;const L=(x1,y1,x2,y2,w,al,sd)=>sk(g,[[x1,y1],[(x1+x2)/2+(hash(sd)-.5)*2*dpr,(y1+y2)/2+(hash(sd+1)-.5)*2*dpr],[x2,y2]],w,al,sd,.5*dpr);
    [[pad*.35,1.6*dpr,.95],[pad*.7,.7*dpr,.5]].forEach(([m,w,al],jx)=>{const X1=m,Y1=m,X2=c.width-m,Y2=c.height-m,sd=960+jx*10+b;L(X1,Y1,X2,Y1,w,al,sd);L(X2,Y1,X2,Y2,w,al,sd+2);L(X2,Y2,X1,Y2,w,al,sd+4);L(X1,Y2,X1,Y1,w,al,sd+6)});
-   /* a carved title set into the top of the frame */
-   {const txt="HOUSE WARMING!",fs=Math.round(pad*.62),sp=fs*.32;g.font=`600 ${fs}px "EB Garamond",Georgia,serif`;g.textBaseline="middle";g.textAlign="left";
-    const ws=[...txt].map(ch=>g.measureText(ch).width),tw=ws.reduce((x,y)=>x+y,0)+sp*(txt.length-1),ty=pad*.53,tx=(c.width-tw)/2,m=fs*1.1;
-    g.globalAlpha=1;g.fillStyle=BG;g.fillRect(tx-m,ty-fs*.75,tw+m*2,fs*1.5);g.fillStyle=INK;g.globalAlpha=.92;let x=tx;[...txt].forEach((ch,i)=>{g.fillText(ch,x,ty+fs*.06);x+=ws[i]+sp});
-    [-1,1].forEach((sg,i)=>{const x0=sg<0?tx-m*.75:tx+tw+m*.75;g.globalAlpha=.8;g.beginPath();g.arc(x0,ty,dpr*1.6,0,TAU);g.fill()})}
    frames.push(c)}
   ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);ctx.restore();
   geo={cx:frames[0].width/2,cy:Math.round(PW*.04)+PH2*.47,w:PW*.25,h:PH2*.4}}
