@@ -1072,7 +1072,12 @@ document.querySelectorAll('a[href="#join"]').forEach(a=>a.addEventListener("clic
 join.querySelector(".back").addEventListener("click",e=>{e.preventDefault();closeJoin()});
 addEventListener("popstate",()=>{location.hash==="#join"?openJoin():(!join.hidden&&closeJoin())});if(location.hash==="#join")openJoin();
 jf.addEventListener("submit",e=>{e.preventDefault();const d=jf.querySelector(".jdone");if(!jf.checkValidity()){const bad=jf.querySelector(":invalid");bad.focus();d.textContent=bad.type==="checkbox"?"Tick the box to commit.":"Please fill in your name and email.";return}
- d.textContent=`Thank you, ${jf.elements.first.value.trim()}. This preview isn't connected yet, so your commitment wasn't saved.`});
+ const el=jf.elements,btn=jf.querySelector(".jsend"),label=btn.textContent;btn.disabled=true;btn.textContent="Opening secure payment\u2026";d.textContent="";
+ fetch("/api/checkout",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({first:el.first.value,last:el.last.value,email:el.email.value,cc:el.cc.value,phone:el.phone.value,address:el.address.value,ok:el.ok.checked})})
+  .then(r=>r.json().then(j=>({ok:r.ok,j}))).then(({ok,j})=>{if(ok&&j.url){location.href=j.url;return}throw new Error(j.error||"")})
+  .catch(err=>{btn.disabled=false;btn.textContent=label;d.textContent=err.message||"We couldn't reach the payment page. Please try again."})});
+/* back from Stripe Checkout: ?joined=<session id> means the payment went through */
+if(new URLSearchParams(location.search).has("joined")){jf.querySelectorAll("label,.row2,.ctm,.jsend,.jlead").forEach(x=>x.hidden=true);jf.querySelector("#joinT").textContent="Welcome, neighbour.";jf.querySelector(".jdone").textContent="Your membership is confirmed and a receipt is on its way to your inbox. Your first handwritten letter will follow by post.";history.replaceState(null,"",location.pathname+"#join");openJoin()}
 }
 /* nature sound: wind through the trees, leaves rustling, and birds, all made live in the browser (no recordings) */
 {

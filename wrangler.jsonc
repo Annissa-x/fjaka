@@ -1,9 +1,23 @@
 {
-  // FJAKA: a static site served as Worker assets (no build step)
+  // FJAKA: the static site in ./public, plus a small Worker (src/index.js)
+  // that only handles /api/* for Stripe payments.
   "name": "fjaka",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./public",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true },
+  // Membership settings. Secret keys are NOT here: they are Cloudflare secrets
+  // (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET).
+  "vars": {
+    "MEMBERSHIP_INTERVAL": "year",
+    "MEMBERSHIP_CURRENCY": "usd",
+    "MEMBERSHIP_AMOUNT": "4900",
+    "STRIPE_TAX_ENABLED": "false"
   }
 }
