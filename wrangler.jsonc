@@ -19,5 +19,14 @@
     "MEMBERSHIP_CURRENCY": "usd",
     "MEMBERSHIP_AMOUNT": "4900",
     "STRIPE_TAX_ENABLED": "false"
+  },
+  // Same settings for Cloudflare's pull-request preview builds (wrangler preview).
+  "previews": {
+    "vars": {
+      "MEMBERSHIP_INTERVAL": "once",
+      "MEMBERSHIP_CURRENCY": "usd",
+      "MEMBERSHIP_AMOUNT": "4900",
+      "STRIPE_TAX_ENABLED": "false"
+    }
   }
 }
