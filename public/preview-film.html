@@ -191,7 +191,10 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 .jform .jlead{max-width:520px;margin:0 auto 40px;font-size:16px}
 .jform>label,.jform .row2,.jform .ctm,.jform .jsend,.jform .jdone{max-width:560px;margin-left:auto;margin-right:auto;text-align:left}
 .jform .jsend{display:block;margin:28px auto 0;font-family:var(--mark),Garamond,serif;letter-spacing:.2em;text-transform:uppercase;font-size:15px}
-.yt iframe{pointer-events:none}</style>
+.yt iframe{pointer-events:none}.lens.jp .still,#liveJp .cover{background:url(https://i.ytimg.com/vi/Is8U7W-IjmI/hqdefault_live.jpg) 50% 50%/175% auto no-repeat;filter:none;animation:none;inset:0}
+.lens.tw .still,#liveTw .cover{background:url(https://i.ytimg.com/vi/6kUEK3LVrro/hqdefault_live.jpg) 100% 72%/230% auto no-repeat;filter:none;animation:none;inset:0}
+.lens.playing .still,.film .live.playing .cover{opacity:0;transition:opacity 1.6s ease}
+</style>
 </head>
 <body class="">
 <canvas id="art" aria-hidden="true"></canvas>
@@ -1287,12 +1290,14 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
 /* "Our film": two live views, the fields of Azumino under the Northern Alps (Nagano) and Chishang's rice fields (Taitung). YouTube's own screens (title, logo, pause button) must never show:
    each player sits under a cover that lifts only after the video has been playing for a few seconds (YouTube's title fades by then), drops back at once if it stops, and the player is told to play again. Players are cropped and can't be clicked. */
 (function(){const CAMS={Jp:"Is8U7W-IjmI",Tw:"6kUEK3LVrro"},all=[];
- const mk=(el,host,id)=>{const o={host,p:null,t:0};o.p=new YT.Player(el,{host:"https://www.youtube-nocookie.com",videoId:id,width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},events:{
+ /* each view shows a still at once; the live picture fades in once it has played for 4 s (YouTube's title is gone by then).
+    Short stalls are ignored; the still only comes back if the camera has stopped for 6 s, and then it is told to play again. */
+ const mk=(el,host,id)=>{const o={host,p:null,since:0,bad:0};o.p=new YT.Player(el,{host:"https://www.youtube-nocookie.com",videoId:id,width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},events:{
   onReady:e=>{e.target.mute();e.target.playVideo()},
-  onStateChange:e=>{clearTimeout(o.t);if(e.data===1){o.t=setTimeout(()=>{try{if(o.p.getPlayerState()===1){host.classList.add("playing");o.seen=1}}catch(_){}} ,o.seen?1800:6500)}else{host.classList.remove("playing");if(e.data!==3)setTimeout(()=>{try{o.p.mute();o.p.playVideo()}catch(_){}} ,400)}},
-  onError:()=>host.classList.remove("playing")}});all.push(o);return o};
- setInterval(()=>{if(document.hidden)return;for(const o of all){try{const s=o.p.getPlayerState();if(s!==1){o.host.classList.remove("playing");if(s!==3)o.p.playVideo()}}catch(_){}}},2000);
- document.addEventListener("visibilitychange",()=>{if(document.hidden)for(const o of all)o.host.classList.remove("playing")});
+  onStateChange:e=>{if(e.data===1){if(!o.since)o.since=performance.now();o.bad=0}else if(!o.bad)o.bad=performance.now();if(e.data===2||e.data===0||e.data===5)setTimeout(()=>{try{o.p.playVideo()}catch(_){}},500)}}});all.push(o);return o};
+ setInterval(()=>{const t=performance.now();for(const o of all){let st=-1;try{st=o.p.getPlayerState()}catch(_){continue}
+  if(st===1){o.bad=0;if(!o.since)o.since=t;if(t-o.since>4000)o.host.classList.add("playing")}
+  else{if(!o.bad)o.bad=t;if(t-o.bad>6000){o.host.classList.remove("playing");o.since=0;if(st!==3)try{o.p.playVideo()}catch(_){}}}}},500);
  let filmMade=false;
  window.onYouTubeIframeAPIReady=()=>{mk("ytLensJp",document.getElementById("lens"),CAMS.Jp);mk("ytLensTw",document.getElementById("lensTw"),CAMS.Tw);
   document.querySelectorAll(".lens").forEach(L=>L.addEventListener("click",()=>{if(filmMade)return;filmMade=true;mk("ytFilmJp",document.getElementById("liveJp"),CAMS.Jp);mk("ytFilmTw",document.getElementById("liveTw"),CAMS.Tw)}))};
