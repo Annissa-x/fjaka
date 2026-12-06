@@ -311,7 +311,7 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
   <button class="x" aria-label="Close film">×</button>
   <div class="box">
     <div class="duo">
-      <figure><div class="live" id="liveJp"><div class="yt"><span id="ytFilmJp"></span></div><div class="cover"></div></div><p class="cap">Live from the fields of Azumino, Nagano, under the Northern Alps</p></figure>
+      <figure><div class="live" id="liveJp"><div class="yt"><span id="ytFilmJp"></span></div><div class="cover"></div></div><p class="cap" id="capJp">Live from the fields of Azumino, Nagano, under the Northern Alps</p></figure>
       <figure><div class="live" id="liveTw"><div class="yt"><span id="ytFilmTw"></span></div><div class="cover"></div></div><p class="cap">Live from the rice fields of Chishang, Taitung &middot; public camera by Taitung County</p></figure>
     </div>
     <div hidden><div id="ph"></div><video id="vid" playsinline></video><input type="file" id="pick"></div>
@@ -1289,7 +1289,9 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
 <script>
 /* "Our film": two live views, the fields of Azumino under the Northern Alps (Nagano) and Chishang's rice fields (Taitung). YouTube's own screens (title, logo, pause button) must never show:
    each player sits under a cover that lifts only after the video has been playing for a few seconds (YouTube's title fades by then), drops back at once if it stops, and the player is told to play again. Players are cropped and can't be clicked. */
-(function(){const CAMS={Jp:"Is8U7W-IjmI",Tw:"6kUEK3LVrro"},all=[];
+(function(){const q=new URLSearchParams(location.search).get("jp"),CAMS={Jp:/^[\w-]{11}$/.test(q||"")?q:"Is8U7W-IjmI",Tw:"6kUEK3LVrro"},all=[];
+ if(CAMS.Jp!=="Is8U7W-IjmI"){const u=`url(https://i.ytimg.com/vi/${CAMS.Jp}/hqdefault_live.jpg)`;const NAMES={"BSu2dUV9TdY":"Live from Biei, Hokkaido, toward the Tokachidake mountains","-DDn7lAxR-8":"Live from the grasslands of Kusasenri, Aso, Kumamoto","roNVuAMzr-A":"Live from the thatched village of Miyama, Kyoto"};if(NAMES[CAMS.Jp])document.getElementById("capJp").textContent=NAMES[CAMS.Jp];
+ document.querySelectorAll(".lens.jp .still,#liveJp .cover").forEach(e=>{e.style.backgroundImage=u;e.style.backgroundPosition="100% 72%";e.style.backgroundSize="230% auto"})}
  /* each view shows a still at once; the live picture fades in once it has played for 4 s (YouTube's title is gone by then).
     Short stalls are ignored; the still only comes back if the camera has stopped for 6 s, and then it is told to play again. */
  const mk=(el,host,id)=>{const o={host,p:null,since:0,bad:0};o.p=new YT.Player(el,{host:"https://www.youtube-nocookie.com",videoId:id,width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},events:{
