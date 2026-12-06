@@ -1,0 +1,16 @@
+{
+  "name": "fjaka",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "stripe": "23.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "wrangler": "^4.171.0"
+  }
+}
