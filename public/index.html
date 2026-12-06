@@ -187,6 +187,21 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 .jform .jlead{max-width:520px;margin:0 auto 40px;font-size:16px}
 .jform>label,.jform .row2,.jform .ctm,.jform .jsend,.jform .jdone{max-width:560px;margin-left:auto;margin-right:auto;text-align:left}
 .jform .jsend{display:block;margin:28px auto 0;font-family:var(--mark),Garamond,serif;letter-spacing:.2em;text-transform:uppercase;font-size:15px}
+
+/* Our land: two live views side by side in the film window. A still shows at once; YouTube's own screens are never shown */
+.film .box{width:min(1300px,100%)}
+.film .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.film figure{margin:0}
+.film figcaption{margin-top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;line-height:1.5}
+.cam{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.cam .yt{position:absolute;inset:0;overflow:hidden;pointer-events:none}.cam .yt iframe{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.75);border:0;pointer-events:none}
+.cam .cover{position:absolute;inset:0;background:#0d0d0c no-repeat 100% 72%/230% auto}.cam.playing .cover{opacity:0;transition:opacity 1.6s ease}
+.cam.jp .cover{background-image:url(https://i.ytimg.com/vi/-DDn7lAxR-8/hqdefault_live.jpg)}
+.cam.tw .cover{background-image:url(https://i.ytimg.com/vi/6kUEK3LVrro/hqdefault_live.jpg)}
+.cam b{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:500;color:#fff;letter-spacing:.04em;text-shadow:0 1px 4px #0009;display:flex;align-items:center;gap:7px}
+.cam b::before{content:"";width:7px;height:7px;border-radius:50%;background:#e8792b;box-shadow:0 0 0 3px #e8792b44;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #e8792b00}}
+@media(max-width:700px){.film .duo{grid-template-columns:1fr;gap:14px}}
 </style>
 </head>
 <body class="">
@@ -213,7 +228,7 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
     <div class="ticks" id="ticks" role="group" aria-label="Scenes"></div>
   </div>
   <div class="copy">
-    <button class="lens" id="lens" aria-label="Play our film"><span class="still"></span><b>Our film</b></button>
+    <button class="lens" id="lens" aria-label="See our land, live"><span class="still"></span><b>Our land</b></button>
   </div>
 </div></section>
 
@@ -300,12 +315,14 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
     <p class="jdone" aria-live="polite"></p>
   </form>
 </div>
-<div class="film" id="film" role="dialog" aria-modal="true" aria-label="Our film">
+<div class="film" id="film" role="dialog" aria-modal="true" aria-label="Our land">
   <button class="x" aria-label="Close film">×</button>
   <div class="box">
-    <div class="ph" id="ph"><div>Your film goes here.<br><small style="opacity:.6">Swap in your own MP4 when the site goes live.</small></div></div>
-    <video id="vid" controls playsinline></video>
-    <label>Preview a video from your computer<input type="file" accept="video/*" id="pick"></label>
+    <div class="duo">
+      <figure><div class="cam jp" data-cam="-DDn7lAxR-8"><div class="yt"><span></span></div><div class="cover"></div><b>Japan</b></div><figcaption>Live from the grasslands of Kusasenri, Aso, Kumamoto</figcaption></figure>
+      <figure><div class="cam tw" data-cam="6kUEK3LVrro"><div class="yt"><span></span></div><div class="cover"></div><b>Taiwan</b></div><figcaption>Live from the rice fields of Chishang, Taitung &middot; public camera by Taitung County</figcaption></figure>
+    </div>
+    <div hidden><div id="ph"></div><video id="vid" playsinline></video><input type="file" id="pick"></div>
   </div>
 </div>
 
@@ -1276,6 +1293,20 @@ const startSnd=e=>{if(e&&e.target&&btn.contains(e.target))return;if(userOff)retu
 document.addEventListener("visibilitychange",()=>{if(!A)return;if(document.hidden)A.suspend();else if(on)A.resume()});
 setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catch(()=>{})},1000);
 }
+</script>
+<script>
+/* Our land: the two live cameras start when the window first opens. The live picture shows only once it has played for 4 s (YouTube's title has gone by then); whenever a camera stops, the still covers it straight away. */
+(function(){const all=[];let made=false;
+ const mk=host=>{const o={host,p:null,since:0,bad:0};o.p=new YT.Player(host.querySelector(".yt span"),{host:"https://www.youtube-nocookie.com",videoId:host.dataset.cam,width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},events:{
+  onReady:e=>{e.target.mute();e.target.playVideo()},
+  onStateChange:e=>{if(e.data===1){if(!o.since)o.since=performance.now();o.bad=0}else{o.since=0;if(e.data!==3)host.classList.remove("playing")}}}});all.push(o)};
+ setInterval(()=>{const t=performance.now();for(const o of all){let st=-1;try{st=o.p.getPlayerState()}catch(_){continue}
+  if(st===1){o.bad=0;if(!o.since)o.since=t;if(t-o.since>4000)o.host.classList.add("playing")}
+  else{o.since=0;if(st===3){if(!o.bad)o.bad=t;if(t-o.bad>3000)o.host.classList.remove("playing")}else{o.host.classList.remove("playing");o.bad=0;try{o.p.playVideo()}catch(_){}}}}},250);
+ let ready=false;window.onYouTubeIframeAPIReady=()=>{ready=true;if(want)go()};let want=false;
+ const go=()=>{if(made)return;made=true;document.querySelectorAll(".film .cam").forEach(mk)};
+ document.getElementById("lens").addEventListener("click",()=>{want=true;if(ready)go()});
+ const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t)})();
 </script>
 </body>
 </html>
