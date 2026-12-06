@@ -1289,7 +1289,7 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
 (function(){const CAMS={Jp:"Is8U7W-IjmI",Tw:"6kUEK3LVrro"},all=[];
  const mk=(el,host,id)=>{const o={host,p:null,t:0};o.p=new YT.Player(el,{host:"https://www.youtube-nocookie.com",videoId:id,width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},events:{
   onReady:e=>{e.target.mute();e.target.playVideo()},
-  onStateChange:e=>{clearTimeout(o.t);if(e.data===1){o.t=setTimeout(()=>{try{if(o.p.getPlayerState()===1)host.classList.add("playing")}catch(_){}} ,6500)}else{host.classList.remove("playing");if(e.data!==3)setTimeout(()=>{try{o.p.mute();o.p.playVideo()}catch(_){}} ,400)}},
+  onStateChange:e=>{clearTimeout(o.t);if(e.data===1){o.t=setTimeout(()=>{try{if(o.p.getPlayerState()===1){host.classList.add("playing");o.seen=1}}catch(_){}} ,o.seen?1800:6500)}else{host.classList.remove("playing");if(e.data!==3)setTimeout(()=>{try{o.p.mute();o.p.playVideo()}catch(_){}} ,400)}},
   onError:()=>host.classList.remove("playing")}});all.push(o);return o};
  setInterval(()=>{if(document.hidden)return;for(const o of all){try{const s=o.p.getPlayerState();if(s!==1){o.host.classList.remove("playing");if(s!==3)o.p.playVideo()}}catch(_){}}},2000);
  document.addEventListener("visibilitychange",()=>{if(document.hidden)for(const o of all)o.host.classList.remove("playing")});
