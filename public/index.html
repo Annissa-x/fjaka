@@ -188,7 +188,7 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
   <div class="bar">
     <nav aria-hidden="true"></nav>
     <a class="mark" href="#home" aria-label="FJAKA, back to top"><span style="--i:0">F</span><span style="--i:1">J</span><span style="--i:2">A</span><span style="--i:3">K</span><span style="--i:4">A</span></a>
-    <nav aria-label="Sections" id="menuNav"><a href="#home">Mission</a><a href="#vision">Vision</a><a href="#beliefs">Beliefs</a><a href="#experiments">Experiments</a><button class="link" id="hello" hidden>Say hello</button></nav>
+    <nav aria-label="Sections" id="menuNav"><a href="#home">Mission</a><a href="#vision">Vision</a><a href="#beliefs">Beliefs</a><a href="#field-notes">Field notes</a><button class="link" id="hello" hidden>Say hello</button></nav>
   </div>
 </header>
 
@@ -242,8 +242,8 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
   </div>
 </section>
 
-<section class="s" id="experiments" data-scene="3">
-  <div class="label">Experiments<i></i></div>
+<section class="s" id="field-notes" data-scene="3">
+  <div class="label">Field notes<i></i></div>
   <h2 class="r">Notes from inside the loop.</h2>
   <div class="cols">
     <div class="num r">03<dl><dt>Written by</dt><dd>The FJAKA team</dd></dl></div>
@@ -257,7 +257,7 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 <footer data-scene="4">
   <div class="fgrid">
     <div><a class="mark" href="#home" aria-label="FJAKA"><span style="--i:0">F</span><span style="--i:1">J</span><span style="--i:2">A</span><span style="--i:3">K</span><span style="--i:4">A</span></a><p style="max-width:30ch">A place where people and AI keep getting better, together.</p></div>
-    <div><h4>Explore</h4><a href="#home">Mission</a><a href="#vision">Vision</a><a href="#beliefs">Beliefs</a><a href="#experiments">Experiments</a></div>
+    <div><h4>Explore</h4><a href="#home">Mission</a><a href="#vision">Vision</a><a href="#beliefs">Beliefs</a><a href="#field-notes">Field notes</a></div>
     <div><h4>Join</h4><a href="#join">Greet your neighbours</a><h4 style="margin-top:18px">Contact</h4><a href="#" id="hello2">Say hello</a></div>
   </div>
   <p class="fine">Preview with placeholder name and text. © 2026 FJAKA.</p>
@@ -976,7 +976,7 @@ const links=[...document.querySelectorAll(".bar nav a")];
 const header=document.getElementById("top");let lastY=scrollY,introDone=false;
 function endIntro(){if(introDone)return;introDone=true;document.body.classList.remove("intro")}
 addEventListener("scroll",()=>{endIntro();const dy=scrollY-lastY;lastY=scrollY;sceneT[cur]+=Math.min(.35,Math.abs(dy)*.002);header.classList.toggle("solid",scrollY>40);where();
- let on="";["home","vision","beliefs","experiments"].forEach(id=>{const r=document.getElementById(id).getBoundingClientRect();if(r.top<H*.5&&r.bottom>H*.5)on=id});links.forEach(l=>l.classList.toggle("on",l.hash==="#"+on))},{passive:true});
+ let on="";["home","vision","beliefs","field-notes"].forEach(id=>{const r=document.getElementById(id).getBoundingClientRect();if(r.top<H*.5&&r.bottom>H*.5)on=id});links.forEach(l=>l.classList.toggle("on",l.hash==="#"+on))},{passive:true});
 addEventListener("pointerdown",endIntro);
 {const fr=CanvasRenderingContext2D.prototype.fillRect;CanvasRenderingContext2D.prototype.fillRect=function(x,y,w,h){if(DRAG.on&&this===ctx&&w<4){const q=warpPts([[x,y]])[0];return fr.call(this,q[0],q[1],w,h)}return fr.call(this,x,y,w,h)}}
 document.documentElement.classList.add("touchable");
