@@ -217,6 +217,14 @@ section.s{position:sticky;top:var(--stick,90px);margin-bottom:12vh;transform:tra
 @media(max-width:700px){#live .duo{grid-template-columns:1fr}}
 section.s#field-notes{position:relative;top:0}
 footer{background:#f8fafd;width:min(1160px,calc(100% - 40px));margin:0 auto 30px;border-radius:26px;box-shadow:0 30px 80px -30px #1c3d6a66}
+
+/* logo: lowercase j whose dot is a small black globe with white land */
+.mark .jj{position:relative}
+.globe{position:absolute;pointer-events:none;border-radius:50%;overflow:hidden;background:var(--ink);box-shadow:0 0 0 .012em var(--bg)}
+.globe svg{display:block;width:100%;height:100%}
+.globe .land{animation:spinEarth 24s linear infinite}
+@keyframes spinEarth{to{transform:translateX(-200px)}}
+@media (prefers-reduced-motion:reduce){.globe .land{animation:none}}
 </style>
 </head>
 <body class="">
@@ -226,7 +234,7 @@ footer{background:#f8fafd;width:min(1160px,calc(100% - 40px));margin:0 auto 30px
 <header id="top">
   <div class="bar">
     <nav aria-hidden="true"></nav>
-    <a class="mark" href="#home" aria-label="FJAKA, back to top"><span style="--i:0">F</span><span style="--i:1">J</span><span style="--i:2">A</span><span style="--i:3">K</span><span style="--i:4">A</span></a>
+    <a class="mark" href="#home" aria-label="FJAKA, back to top"><span style="--i:0">F</span><span style="--i:1" class="jj">j</span><span style="--i:2">A</span><span style="--i:3">K</span><span style="--i:4">A</span></a>
     <nav aria-label="Sections" id="menuNav"><a href="#home">Mission</a><a href="#vision">Vision</a><a href="#beliefs">Beliefs</a><a href="#field-notes">Field notes</a><button class="link" id="hello" hidden>Say hello</button></nav>
   </div>
 </header>
@@ -305,7 +313,7 @@ footer{background:#f8fafd;width:min(1160px,calc(100% - 40px));margin:0 auto 30px
 
 <footer data-scene="4">
   <div class="fgrid">
-    <div><a class="mark" href="#home" aria-label="FJAKA"><span style="--i:0">F</span><span style="--i:1">J</span><span style="--i:2">A</span><span style="--i:3">K</span><span style="--i:4">A</span></a><p style="max-width:30ch">A place where people and AI keep getting better, together.</p></div>
+    <div><a class="mark" href="#home" aria-label="FJAKA"><span style="--i:0">F</span><span style="--i:1" class="jj">j</span><span style="--i:2">A</span><span style="--i:3">K</span><span style="--i:4">A</span></a><p style="max-width:30ch">A place where people and AI keep getting better, together.</p></div>
     <div><h4>Explore</h4><a href="#home">Mission</a><a href="#vision">Vision</a><a href="#beliefs">Beliefs</a><a href="#field-notes">Field notes</a></div>
     <div><h4>Join</h4><a href="#join">Greet your neighbours</a><h4 style="margin-top:18px">Contact</h4><a href="#" id="hello2">Say hello</a></div>
   </div>
@@ -1107,7 +1115,7 @@ fs.addEventListener("change",()=>{document.documentElement.style.setProperty("--
 
 /* two little eyes in the K: find where each letter's ink is solid (at its thinnest weight) and punch two round holes there */
 function eyes(){document.querySelectorAll(".mark").forEach(m=>{const sp=m.querySelectorAll("span");if(sp.length<5)return;const cs=getComputedStyle(m),fz=parseFloat(cs.fontSize),fam=cs.fontFamily;
- [[sp[3],"K",.5]].forEach(([el,ch,fy],n)=>{el.querySelectorAll(".eye").forEach(e=>e.remove());const c=document.createElement("canvas"),S=Math.ceil(fz*1.6);c.width=S;c.height=S;const g=c.getContext("2d");
+ [].forEach(([el,ch,fy],n)=>{el.querySelectorAll(".eye").forEach(e=>e.remove());const c=document.createElement("canvas"),S=Math.ceil(fz*1.6);c.width=S;c.height=S;const g=c.getContext("2d");
   g.font=`900 ${fz}px ${fam}`;g.textBaseline="alphabetic";const mt=g.measureText(ch),asc=mt.fontBoundingBoxAscent||fz*.8,desc=mt.fontBoundingBoxDescent||fz*.2;g.fillText(ch,0,asc);
   const d=g.getImageData(0,0,S,S).data,ink=(x,y)=>d[(y*S+x)*4+3]>140;let top=S,bot=0;for(let y=0;y<S;y++)for(let x=0;x<S;x+=2)if(ink(x,y)){top=Math.min(top,y);bot=Math.max(bot,y);break}
   if(bot<=top)return;let best=null;for(let f=fy;f<.9&&!best;f+=.03){const y=Math.round(top+(bot-top)*f),runs=[];let a=-1;for(let x=0;x<S;x++){const v=ink(x,y);if(v&&a<0)a=x;if(!v&&a>=0){runs.push([a,x]);a=-1}}
@@ -1115,7 +1123,20 @@ function eyes(){document.querySelectorAll(".mark").forEach(m=>{const sp=m.queryS
   if(!best)return;const [y,[x0,x1]]=best,w=x1-x0,dia=Math.max(3,Math.min(w*.42,fz*.1)),cxp=(x0+x1)/2,off=dia*.78,base=(fz-(asc+desc))/2;
   [-1,1].forEach(sg=>{const e=document.createElement("i");e.className="eye";e.setAttribute("aria-hidden","true");e.style.cssText=`left:${cxp+sg*off}px;top:${base+y}px;--d:${dia.toFixed(1)}px;--bd:${(n*.9).toFixed(1)}s`;el.appendChild(e)})});
  m.classList.add("eyes-on")})}
-eyes();document.fonts&&document.fonts.ready.then(eyes);addEventListener("resize",()=>{clearTimeout(eyes.t);eyes.t=setTimeout(eyes,150)});
+eyes();document.fonts&&document.fonts.ready.then(eyes);
+/* the j's dot becomes a small earth: find the dot in the drawn letter, then lay a black globe with white land over it (slightly bigger, so the dot is hidden) */
+function globeDot(){document.querySelectorAll(".mark .jj").forEach(el=>{el.querySelectorAll(".globe").forEach(e=>e.remove());const m=el.closest(".mark"),cs=getComputedStyle(m),fz=parseFloat(cs.fontSize),fam=cs.fontFamily;
+ const S=Math.ceil(fz*1.6),c=document.createElement("canvas");c.width=S;c.height=S;const g=c.getContext("2d");g.font=`900 ${fz}px ${fam}`;g.textBaseline="alphabetic";
+ const mt=g.measureText("j"),asc=mt.fontBoundingBoxAscent||fz*.8,desc=mt.fontBoundingBoxDescent||fz*.2;g.fillText("j",0,asc);
+ const d=g.getImageData(0,0,S,S).data,ink=(x,y)=>d[(y*S+x)*4+3]>120;let top=-1,bot=-1,x0=S,x1=0;
+ for(let y=0;y<S;y++){let any=false;for(let x=0;x<S;x++)if(ink(x,y)){any=true;x0=Math.min(x0,x);x1=Math.max(x1,x)}if(any&&top<0)top=y;if(!any&&top>=0){bot=y;break}}
+ if(top<0||bot<0)return;const dia=Math.max(bot-top,x1-x0)*1.5,cx=(x0+x1)/2,cy=(top+bot)/2,base=(fz-(asc+desc))/2;
+ const e=document.createElement("i");e.className="globe";e.setAttribute("aria-hidden","true");e.style.cssText=`width:${dia}px;height:${dia}px;left:${cx-dia/2}px;top:${base+cy-dia/2}px`;
+ e.innerHTML='<svg viewBox="0 0 100 100"><g class="land"><path d="M18 22c6-5 15-4 19 1 3 4-1 8 2 12 2 4-2 8-6 9-3 1-4 5-7 6-3-3-1-8-4-11-3-3-7-5-6-9 0-4 1-6 2-8zM34 52c4-2 9 0 10 4 1 5-2 9-3 14-1 4-4 7-7 6-2-5 1-9-1-14-1-4-2-8 1-10zM58 18c7-3 17-2 24 2 6 3 12 6 11 11-4 2-9 0-12 4-2 3 1 7-2 9-4 1-6-3-10-2-3 1-3 6-7 6-3-1-2-6-5-8-3-2-2-7 0-10 1-5 0-9 1-12zM62 48c4-1 8 2 9 6 1 6-1 12-4 17-2 4-6 4-7 0-1-6-3-11-2-17 0-3 1-5 4-6zM86 62c3-1 6 1 6 4 0 3-3 5-6 4-2-1-2-6 0-8z" fill="#fff"/><g transform="translate(100 0)"><path d="M18 22c6-5 15-4 19 1 3 4-1 8 2 12 2 4-2 8-6 9-3 1-4 5-7 6-3-3-1-8-4-11-3-3-7-5-6-9 0-4 1-6 2-8zM34 52c4-2 9 0 10 4 1 5-2 9-3 14-1 4-4 7-7 6-2-5 1-9-1-14-1-4-2-8 1-10zM58 18c7-3 17-2 24 2 6 3 12 6 11 11-4 2-9 0-12 4-2 3 1 7-2 9-4 1-6-3-10-2-3 1-3 6-7 6-3-1-2-6-5-8-3-2-2-7 0-10 1-5 0-9 1-12zM62 48c4-1 8 2 9 6 1 6-1 12-4 17-2 4-6 4-7 0-1-6-3-11-2-17 0-3 1-5 4-6zM86 62c3-1 6 1 6 4 0 3-3 5-6 4-2-1-2-6 0-8z" fill="#fff"/></g><g transform="translate(200 0)"><path d="M18 22c6-5 15-4 19 1 3 4-1 8 2 12 2 4-2 8-6 9-3 1-4 5-7 6-3-3-1-8-4-11-3-3-7-5-6-9 0-4 1-6 2-8zM34 52c4-2 9 0 10 4 1 5-2 9-3 14-1 4-4 7-7 6-2-5 1-9-1-14-1-4-2-8 1-10zM58 18c7-3 17-2 24 2 6 3 12 6 11 11-4 2-9 0-12 4-2 3 1 7-2 9-4 1-6-3-10-2-3 1-3 6-7 6-3-1-2-6-5-8-3-2-2-7 0-10 1-5 0-9 1-12zM62 48c4-1 8 2 9 6 1 6-1 12-4 17-2 4-6 4-7 0-1-6-3-11-2-17 0-3 1-5 4-6zM86 62c3-1 6 1 6 4 0 3-3 5-6 4-2-1-2-6 0-8z" fill="#fff"/></g></g><circle cx="50" cy="50" r="49" fill="none" stroke="#fff" stroke-width="2" opacity=".35"/></svg>';
+ el.appendChild(e)})}
+globeDot();document.fonts&&document.fonts.ready.then(globeDot);addEventListener("resize",()=>{clearTimeout(globeDot.t);globeDot.t=setTimeout(globeDot,150)});
+document.querySelector(".fonts select")?.addEventListener("change",()=>setTimeout(globeDot,300));
+addEventListener("resize",()=>{clearTimeout(eyes.t);eyes.t=setTimeout(eyes,150)});
 
 /* contact panel and film */
 const scrim=document.getElementById("scrim"),panel=document.getElementById("panel");let opener=null;
