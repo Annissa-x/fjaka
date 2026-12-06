@@ -219,6 +219,25 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 .gpick{margin:4px 0 0;font:italic 15px var(--mark),Garamond,serif;opacity:.7;min-height:1.4em}
 .tname{display:block;max-width:360px;margin:0 auto 14px}
 @media (prefers-reduced-motion:reduce){.grove .tree .can{animation:none}}
+
+/* top-right menu in three groups (Events, More, About): grey headings; hover or tap one and its links rise in one after another; letters ripple when you point at a link */
+.bar nav.groups{display:flex;gap:0 clamp(18px,3vw,44px);flex-wrap:nowrap;align-items:flex-start;justify-content:flex-end}
+.grp{position:relative;text-align:right}
+.grp .gh{font:inherit;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:.45;background:none;border:0;padding:8px 0;cursor:pointer;transition:opacity .3s}
+.grp:hover .gh,.grp.open .gh,.grp:focus-within .gh{opacity:.8}
+.grp .gl{position:absolute;right:0;top:100%;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none;white-space:nowrap}
+.grp .gl::before{content:"";position:absolute;inset:-10px -16px -12px -40px;background:radial-gradient(closest-side,var(--bg) 60%,transparent);opacity:0;transition:opacity .3s;z-index:-1}
+.grp .gl>*{font-size:17px!important;padding:3px 0!important;opacity:0;transform:translateY(12px);filter:blur(3px);transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1.2),filter .35s;transition-delay:calc(var(--n,0)*45ms)}
+.grp:hover .gl,.grp.open .gl,.grp:focus-within .gl{pointer-events:auto}
+.grp:hover .gl::before,.grp.open .gl::before,.grp:focus-within .gl::before{opacity:1}
+.grp:hover .gl>*,.grp.open .gl>*,.grp:focus-within .gl>*{opacity:1;transform:none;filter:none}
+.grp .gl a::after,.grp .gl .link::after{display:none}
+.grp .gl .soon{opacity:.0}
+.grp:hover .gl .soon,.grp.open .gl .soon,.grp:focus-within .gl .soon{opacity:.45}
+.ltr{display:inline-block;transition:transform .35s cubic-bezier(.3,1.6,.4,1);transition-delay:calc(var(--j)*18ms)}
+.grp .gl a:hover .ltr,.grp .gl .link:hover .ltr,.grp .gl a:focus-visible .ltr{transform:translateY(-3px)}
+.grp .gl a.on{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media(max-width:700px){.bar nav.groups{gap:0 14px}.grp .gh{font-size:12px}.grp .gl>*{font-size:16px!important}}
 </style>
 </head>
 <body class="">
@@ -229,7 +248,11 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
   <div class="bar">
     <nav aria-hidden="true"></nav>
     <a class="mark" href="#home" aria-label="FJAKA, back to top"><span style="--i:0">F</span><span style="--i:1">J</span><span style="--i:2">A</span><span style="--i:3">K</span><span style="--i:4">A</span></a>
-    <nav aria-label="Sections" id="menuNav"><a href="#home">Mission</a><a href="#vision">Vision</a><a href="#beliefs">Beliefs</a><a href="#field-notes">Field notes</a><button class="link" id="hello" hidden>Say hello</button></nav>
+    <nav aria-label="Sections" id="menuNav" class="groups">
+      <div class="grp"><button class="gh" aria-expanded="false">Events</button><div class="gl"><a href="#field-notes" class="soon">Event one &rsquo;26</a><a href="#field-notes" class="soon">Event two &rsquo;26</a><a href="#field-notes">View all</a></div></div>
+      <div class="grp"><button class="gh" aria-expanded="false">More</button><div class="gl"><a href="#join">Join us</a><button class="link" id="hello">Get involved</button></div></div>
+      <div class="grp"><button class="gh" aria-expanded="false">About</button><div class="gl"><a href="#vision">Vision</a><a href="#beliefs">Beliefs</a><a href="#field-notes" class="soon">Roadmap</a><a href="#field-notes" class="soon">Ecosystem</a><a href="#field-notes">Field notes</a></div></div>
+    </nav>
   </div>
 </header>
 
@@ -1378,6 +1401,14 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
  // a tree must be picked before checkout
  jf.addEventListener("submit",e=>{if(!tIn.value){e.preventDefault();e.stopImmediatePropagation();pick.textContent="Pick a tree first, then give it a name.";svg.scrollIntoView({behavior:"smooth",block:"center"})}},true);
 })();
+</script>
+<script>
+/* menu groups: stagger the links, split them into letters for the ripple, and let a tap open a group on touch screens */
+(function(){document.querySelectorAll(".grp").forEach(g=>{const h=g.querySelector(".gh");
+ g.querySelectorAll(".gl>*").forEach((a,n)=>{a.style.setProperty("--n",n);const t=a.textContent;a.setAttribute("aria-label",t);a.innerHTML=[...t].map((c,j)=>c===" "?" ":`<span class="ltr" aria-hidden="true" style="--j:${j}">${c}</span>`).join("")});
+ h.addEventListener("click",e=>{e.stopPropagation();const o=!g.classList.contains("open");document.querySelectorAll(".grp.open").forEach(x=>{x.classList.remove("open");x.querySelector(".gh").setAttribute("aria-expanded","false")});g.classList.toggle("open",o);h.setAttribute("aria-expanded",o)});
+ g.querySelectorAll(".gl>*").forEach(a=>a.addEventListener("click",()=>{g.classList.remove("open");a.blur()}))});
+ document.addEventListener("click",()=>document.querySelectorAll(".grp.open").forEach(x=>x.classList.remove("open")))})();
 </script>
 </body>
 </html>
