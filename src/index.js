@@ -8,7 +8,7 @@
 //   STRIPE_SECRET_KEY      restricted key (rk_...) or secret key from Stripe
 //   STRIPE_WEBHOOK_SECRET  signing secret (whsec_...) of the webhook endpoint
 // Plain settings (wrangler.jsonc "vars"):
-//   MEMBERSHIP_INTERVAL    "year" | "month" | "once"
+//   MEMBERSHIP_INTERVAL    "once" | "year" | "month"
 //   MEMBERSHIP_CURRENCY    "usd" | "eur" | ...
 //   MEMBERSHIP_AMOUNT      price in the smallest unit, e.g. 4900 = 49.00
 //   STRIPE_TAX_ENABLED     "true" only once Stripe Tax has an active registration
@@ -35,7 +35,7 @@ const clean = (v, max = 200) => String(v ?? "").trim().slice(0, max);
 // The membership price is created once in Stripe and found again by its lookup key,
 // so changing the interval or currency in wrangler.jsonc just makes (or reuses) the matching price.
 async function membershipPrice(stripe, env) {
-  const interval = env.MEMBERSHIP_INTERVAL || "year";
+  const interval = env.MEMBERSHIP_INTERVAL || "once";
   const currency = (env.MEMBERSHIP_CURRENCY || "usd").toLowerCase();
   const amount = Number(env.MEMBERSHIP_AMOUNT || 4900);
   const lookupKey = `fjaka_membership_${interval}_${currency}_${amount}`;

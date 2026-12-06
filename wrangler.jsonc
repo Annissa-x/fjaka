@@ -15,7 +15,7 @@
   // Membership settings. Secret keys are NOT here: they are Cloudflare secrets
   // (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET).
   "vars": {
-    "MEMBERSHIP_INTERVAL": "year",
+    "MEMBERSHIP_INTERVAL": "once",
     "MEMBERSHIP_CURRENCY": "usd",
     "MEMBERSHIP_AMOUNT": "4900",
     "STRIPE_TAX_ENABLED": "false"
