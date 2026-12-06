@@ -16,7 +16,7 @@
    PICTURE: full-screen hatched pencil drawings that boil like hand animation, behind the whole scroll
    COLOUR and TYPE: warm egg-shell paper, graphite ink; serif headings like film captions, Inter Tight text
    LAYOUT: hero screen, then Vision, Beliefs, Blog sections with labelled rules and numbered columns, footer */
-:root{color-scheme:light;--bg:#fbfcfe;--sky:#7fa9d8;--ink:#1a1917;--soft:#1a191780;--wash:#ffffffb8;--panel:#1d1c1a;--pink:#f6f3ec;--mark:"EB Garamond";--logo:"Fraunces";--leaf:#2f5f3a;--top:#ffffff9e;--foot:#ffffff9e}
+:root{color-scheme:light;--bg:#f6f3ec;--ink:#1a1917;--soft:#1a191780;--wash:#f6f3ecd4;--panel:#1d1c1a;--pink:#f6f3ec;--mark:"EB Garamond";--logo:"Fraunces";--leaf:#2f5f3a;--top:#f6f3ec;--foot:#f6f3ec}
 body.intro header,body.intro .hero .copy,body.intro .lede,body.intro .cap,body.intro .cue,body.intro .fonts{opacity:0;pointer-events:none}
 header,.hero .copy,.lede,.cue,.fonts{transition:opacity 1.4s ease}
 *{box-sizing:border-box;min-width:0}
@@ -188,35 +188,28 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 .jform>label,.jform .row2,.jform .ctm,.jform .jsend,.jform .jdone{max-width:560px;margin-left:auto;margin-right:auto;text-align:left}
 .jform .jsend{display:block;margin:28px auto 0;font-family:var(--mark),Garamond,serif;letter-spacing:.2em;text-transform:uppercase;font-size:15px}
 
-/* PREVIEW: blue sky, framed like a window, and sections that pop up as cards while you scroll */
-body{background:var(--sky)}
-.grain{opacity:.05}
-.frame{position:fixed;inset:10px;border-radius:22px;box-shadow:0 0 0 40px #f3f2ee,inset 0 0 0 1px #0000000d;pointer-events:none;z-index:4}
-@media(max-width:700px){.frame{inset:6px;border-radius:16px}}
-header.solid{background:transparent}
-header.solid .bar{background:#ffffffb0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:999px;padding:4px 18px;margin-top:2px}
-section.s{width:min(1160px,calc(100% - 40px));margin:0 auto 22vh;min-height:auto;padding:clamp(40px,7vh,80px) clamp(20px,4vw,60px);border-radius:26px;background:#f8fafd;-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);box-shadow:0 30px 80px -30px #1c3d6a66,0 2px 0 #fff inset;
- transform:translateY(calc((1 - var(--p,1)) * 160px)) scale(calc(.86 + .14 * var(--p,1)));transform-origin:50% 0;will-change:transform,opacity}
-section.s#vision{margin-top:8vh}
-footer{position:relative;z-index:2}
-.w{opacity:.18;transition:opacity .35s ease}.w.on{opacity:1}
-
-/* stacking cards: each card sticks near the top and the next one slides up over it; the one underneath sinks back a little */
-section.s{position:sticky;top:var(--stick,90px);margin-bottom:12vh;transform:translateY(calc((1 - var(--p,1)) * 160px)) scale(calc((.86 + .14 * var(--p,1)) * (1 - .06 * var(--under,0))));filter:brightness(calc(1 - .12 * var(--under,0)))}
+/* PREVIEW (Edge City style): the first screen stays the hand-drawn paper; Vision, Live, Beliefs and Field notes rise up as rounded sky cards that stack over each other */
+section.s{width:min(1240px,calc(100% - 24px));margin:0 auto 14vh;min-height:auto;padding:clamp(40px,7vh,84px) clamp(22px,4.5vw,72px);border-radius:24px;overflow:hidden;
+ background:#a9c3e3 var(--skyimg,none) center/cover no-repeat;box-shadow:0 30px 90px -30px #1c2c4a55;
+ position:sticky;top:var(--stick,12px);transform:translateY(calc((1 - var(--p,1)) * 160px)) scale(calc((.88 + .12 * var(--p,1)) * (1 - .05 * var(--under,0))));transform-origin:50% 0;will-change:transform}
+section.s::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+section.s::after{content:"";position:absolute;inset:0;pointer-events:none;background:#0b1a33;opacity:calc(.18 * var(--under,0))}
+section.s>*{position:relative}
+section.s#vision{margin-top:6vh}
+section.s#field-notes{position:relative;top:0}
+.w{opacity:.22;transition:opacity .35s ease}.w.on{opacity:1}
 #live .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,26px);margin-top:clamp(20px,4vh,40px)}
 #live figure{margin:0}
-#live figcaption{margin-top:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
-.cam{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#cfdcea}
+#live figcaption{margin-top:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.cam{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#cfdcea;box-shadow:0 18px 40px -20px #1c2c4a80}
 .cam .yt{position:absolute;inset:0;overflow:hidden;pointer-events:none}.cam .yt iframe{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.75);border:0;pointer-events:none}
-.cam .cover{position:absolute;inset:0;background-repeat:no-repeat}.cam.playing .cover{opacity:0;transition:opacity 1.6s ease}
-.cam.jp .cover{background-image:url(https://i.ytimg.com/vi/-DDn7lAxR-8/hqdefault_live.jpg);background-position:100% 72%;background-size:230% auto}
-.cam.tw .cover{background-image:url(https://i.ytimg.com/vi/6kUEK3LVrro/hqdefault_live.jpg);background-position:100% 72%;background-size:230% auto}
+.cam .cover{position:absolute;inset:0;background-repeat:no-repeat;background-position:100% 72%;background-size:230% auto}.cam.playing .cover{opacity:0;transition:opacity 1.6s ease}
+.cam.jp .cover{background-image:url(https://i.ytimg.com/vi/-DDn7lAxR-8/hqdefault_live.jpg)}
+.cam.tw .cover{background-image:url(https://i.ytimg.com/vi/6kUEK3LVrro/hqdefault_live.jpg)}
 .cam b{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:500;color:#fff;letter-spacing:.04em;text-shadow:0 1px 4px #0009;display:flex;align-items:center;gap:7px}
 .cam b::before{content:"";width:7px;height:7px;border-radius:50%;background:#e8792b;box-shadow:0 0 0 3px #e8792b44;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px #e8792b00}}
-@media(max-width:700px){#live .duo{grid-template-columns:1fr}}
-section.s#field-notes{position:relative;top:0}
-footer{background:#f8fafd;width:min(1160px,calc(100% - 40px));margin:0 auto 30px;border-radius:26px;box-shadow:0 30px 80px -30px #1c3d6a66}
+@media(max-width:700px){#live .duo{grid-template-columns:1fr}section.s{border-radius:18px}}
 
 /* logo: lowercase j whose dot is a small black globe with white land */
 .mark .jj{position:relative}
@@ -244,7 +237,6 @@ footer{background:#f8fafd;width:min(1160px,calc(100% - 40px));margin:0 auto 30px
   <select id="font"><option>Fraunces</option><option>Young Serif</option><option>Gloock</option><option>Instrument Serif</option><option>Bricolage Grotesque</option><option>Syne</option><option>Unbounded</option><option>Space Grotesk</option><option>EB Garamond</option></select>
 </div>
 
-<div class="frame" aria-hidden="true"></div>
 <section class="hero" id="home" data-scene="cycle"><div class="stage">
   <div class="lede">
     <h1 class="rot" id="rot" aria-live="off"><span class="on">The world&rsquo;s first <span style="white-space:nowrap">self-recursive</span> community.</span><span aria-hidden="true" class="long">Inspired by the Croatian phrase, &lsquo;fjaka&rsquo; is a dreamy state born from contentedness in one&rsquo;s&nbsp;life.</span><span aria-hidden="true" class="long">When AI changes everything, come home to the&nbsp;land.</span></h1>
@@ -370,7 +362,7 @@ document.getElementById("posts").innerHTML=POSTS.map(([d,t,p],i)=>`<details clas
 const DUR=6.4,TR=1.3,TAU=Math.PI*2;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cv=document.getElementById("art"),ctx=cv.getContext("2d");
-const INK="#1d1b18",BG="#fbfcfe",PAPER="#fbfcfe",WARM="#1d1b18",COOL="#1d1b18",GOLD="#b8862e";
+const INK="#1d1b18",BG="#f6f3ec",PAPER="#f6f3ec",WARM="#1d1b18",COOL="#1d1b18",GOLD="#b8862e";
 let W=0,H=0,dpr=1,boil=0,sky=[],S=1;
 /* touch: press anywhere on the drawing and pull; nearby lines and dots stretch with you, then spring back with a little wobble */
 const DRAG={on:false,held:false,gx:0,gy:0,tx:0,ty:0,dx:0,dy:0,vx:0,vy:0};
@@ -411,23 +403,6 @@ function sparkle(x,y,r,a=1){for(let k=0;k<8;k++){const g=k/8*TAU+boil*.05,L=r*(k
 /* faint graphite specks across the paper, some drawn as little crosses; they drift a little as you scroll */
 function makeSky(){const n=Math.round(clamp(W*H/5200,110,320));sky=Array.from({length:n},(_,i)=>({x:hash(i*3.3)*W,y:hash(i*7.7)*H,r:.35+Math.pow(hash(i*1.1),4)*1.6,ph:hash(i*5.5)*TAU,sp:.5+hash(i*9.1)*2,d:hash(i*6.6),c:hash(i*8.8)<.06}))}
 const skyPos=s=>[s.x,((s.y-scrollY*.04*(s.r+.3))%H+H)%H];
-
-/* the blue sky behind everything (preview): our own painted sky, a deep blue top fading to a pale horizon, with soft cumulus clouds that drift slowly. Built once per screen size, then only slid sideways each frame. */
-let SKYG=null,CLD=null;
-function buildSky(){const g=document.createElement("canvas");g.width=Math.max(1,Math.round(W));g.height=Math.max(1,Math.round(H));const c=g.getContext("2d");
- const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#3f73b4");gr.addColorStop(.45,"#6f9fd3");gr.addColorStop(1,"#cfe0f0");c.fillStyle=gr;c.fillRect(0,0,W,H);SKYG=g;
- const cw=Math.round(W*1.6),k=document.createElement("canvas");k.width=cw;k.height=Math.round(H);const q=k.getContext("2d");let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
- const puff=(x,y,r,a)=>{const rg=q.createRadialGradient(x,y-r*.25,r*.1,x,y,r);rg.addColorStop(0,`rgba(255,255,255,${a})`);rg.addColorStop(.78,`rgba(248,251,255,${a*.92})`);rg.addColorStop(1,"rgba(255,255,255,0)");q.fillStyle=rg;q.beginPath();q.arc(x,y,r,0,TAU);q.fill()};
- const shade=(x,y,r)=>{const rg=q.createRadialGradient(x,y,r*.2,x,y,r);rg.addColorStop(0,"rgba(120,140,170,.16)");rg.addColorStop(1,"rgba(120,140,170,0)");q.fillStyle=rg;q.beginPath();q.arc(x,y,r,0,TAU);q.fill()};
- const U=Math.min(W,H);
- for(let n=0;n<6;n++){const cx=cw*(n+.3+rnd()*.4)/6,base=H*(.55+rnd()*.35),sz=U*(.12+rnd()*.14);
-  for(let i=0;i<70;i++){const t=rnd(),x=cx+(rnd()-.5)*sz*3.2,h=Math.pow(Math.max(0,1-Math.abs(x-cx)/(sz*1.7)),.8)*sz*1.6;if(i%3===0)shade(x,base+sz*.2,sz*(.45+rnd()*.35));
-   puff(x,base-h*t,sz*(.16+rnd()*.26),.9)}
-  for(let i=0;i<10;i++)puff(cx+(rnd()-.5)*sz*3.6,base+sz*.15,sz*(.3+rnd()*.3),.55)}
- for(let n=0;n<4;n++){const y=H*(.08+rnd()*.25),x=rnd()*cw;for(let i=0;i<22;i++)puff(x+i*U*.022,y+(rnd()-.5)*U*.012,U*(.012+rnd()*.02),.22)}
- CLD=k}
-function blueSky(t){if(!SKYG||SKYG.width!==Math.round(W)||SKYG.height!==Math.round(H))buildSky();ctx.drawImage(SKYG,0,0,W,H);
- const cw=CLD.width,off=-((t*6)%cw);ctx.drawImage(CLD,off,0);ctx.drawImage(CLD,off+cw,0)}
 function drawSky(t,show=1){ctx.fillStyle=INK;sky.forEach(s=>{const v=clamp((show*1.4-s.d)*3);if(!v)return;const [x,y]=skyPos(s),tw=.35+.65*(.5+.5*Math.sin(t*s.sp+s.ph));
   ctx.globalAlpha=tw*v*.28;ctx.fillRect(x,y,s.r*1.2,s.r*1.2);if(s.c&&v>.5)plus(x,y,2+s.r*1.5,tw*.3*v)});ctx.globalAlpha=1}
 
@@ -1091,7 +1066,7 @@ function paint(i,a,dt){const act=active();
 let last=performance.now();
 function frame(ms){GRAT=0;let dt=clamp((ms-last)/1000,0,.05);last=ms;if(reduce)dt*=.25;now+=dt;boil=reduce?0:Math.floor(now*8);
  stepDrag(Math.min(dt,.033));mouse.sx+=(mouse.x-mouse.sx)*clamp(dt*7);mouse.sy+=(mouse.y-mouse.sy)*clamp(dt*7);
- ctx.setTransform(dpr,0,0,dpr,0,0);blueSky(now);
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
  drawSky(now,clamp(now/2));
  sceneT[cur]+=dt;if(trans<1){trans+=dt/TR;sceneT[prev]+=dt}
  if(!introDone&&now>1.6)endIntro();
@@ -1099,7 +1074,7 @@ function frame(ms){GRAT=0;let dt=clamp((ms-last)/1000,0,.05);last=ms;if(reduce)d
  const a=cur===0?1:ease(sceneT[cur]/1.8);
  if(trans<1&&prev>=0){paint(prev,1,dt);const R=ease(trans)*Math.hypot(W,H)*1.05,ring=[];
   for(let s=0;s<=72;s++){const g=s/72*TAU,rr=R*(1+.04*Math.sin(g*6+now*3));ring.push([origin[0]+Math.cos(g)*rr,origin[1]+Math.sin(g)*rr])}
-  ctx.save();ctx.beginPath();ring.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.clip();blueSky(now);drawSky(now);paint(cur,a,dt);ctx.restore();line(ring,1.6,.8)}
+  ctx.save();ctx.beginPath();ring.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.clip();ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);drawSky(now);paint(cur,a,dt);ctx.restore();line(ring,1.6,.8)}
  else paint(cur,a,dt);
  drawTrail();
  {const T=heroT%LOOP,ci=Math.max(0,CH.findIndex(c=>T<c.s+c.d));tb.forEach((b,k)=>b.style.setProperty("--p",k<ci?1:k===ci?clamp((T-CH[ci].s)/CH[ci].d):0));if(ci!==lastCh){lastCh=ci;setCap(ci)}}
@@ -1356,17 +1331,33 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
 }
 </script>
 <script>
-/* PREVIEW: each section rises and grows into place as it comes up the screen, and its big line lights up word by word as you read down */
+/* PREVIEW: our own sky for the cards. Soft cumulus made from layered noise (lit from above, grey-blue underneath) on a pale blue sky, painted once per card. */
+(function(){
+ const P=new Uint8Array(512);{const p=[...Array(256).keys()];let sd=11;for(let i=255;i>0;i--){sd=(sd*16807)%2147483647;const j=sd%(i+1);[p[i],p[j]]=[p[j],p[i]]}for(let i=0;i<512;i++)P[i]=p[i&255]}
+ const fade=t=>t*t*t*(t*(t*6-15)+10),lerp=(a,b,t)=>a+(b-a)*t,gr=(h,x,y)=>((h&1)?-x:x)+((h&2)?-y:y);
+ const noise=(x,y)=>{const X=Math.floor(x)&255,Y=Math.floor(y)&255;x-=Math.floor(x);y-=Math.floor(y);const u=fade(x),v=fade(y),a=P[X]+Y,b=P[X+1]+Y;
+  return lerp(lerp(gr(P[a],x,y),gr(P[b],x-1,y),u),lerp(gr(P[a+1],x,y-1),gr(P[b+1],x-1,y-1),u),v)};
+ const fbm=(x,y)=>{let s=0,a=.5,f=1;for(let o=0;o<6;o++){s+=a*noise(x*f,y*f);f*=2.03;a*=.5}return s};
+ const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+ function paint(seed,W,H){const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),im=g.createImageData(W,H),d=im.data,sc=2.1/W;
+  for(let y=0;y<H;y++){const vy=y/H;for(let x=0;x<W;x++){const nx=x*sc+seed*7.3,ny=y*sc*1.1+seed*3.1;
+   const wx=fbm(nx*.5+5,ny*.5)*.5,b1=Math.abs(fbm(nx+wx,ny+wx)),n=b1*1.3+.6*(vy-.45),den=sm(.06,.24,n),lit=Math.abs(fbm(nx+wx,ny+wx-.09))*1.3+.6*(vy-.45-.027);
+   const shade=Math.max(0,Math.min(1,(lit-n)*5+.25+.35*vy)),k=(y*W+x)*4;
+   const sr=lerp(118,196,vy),sg=lerp(158,214,vy),sb=lerp(214,238,vy);
+   const cr=lerp(252,176,shade),cg=lerp(253,188,shade),cb=lerp(255,206,shade);
+   d[k]=lerp(sr,cr,den);d[k+1]=lerp(sg,cg,den);d[k+2]=lerp(sb,cb,den);d[k+3]=255}}
+  g.putImageData(im,0,0);return c.toDataURL("image/jpeg",.9)}
+ const S=[...document.querySelectorAll("section.s")];let i=0;const next=()=>{if(i>=S.length)return;const sec=S[i];sec.style.setProperty("--skyimg",`url(${paint(i+1,560,Math.round(560*Math.max(.5,Math.min(1.6,sec.offsetHeight/sec.offsetWidth))))})`);i++;setTimeout(next,30)};
+ setTimeout(next,400)})();
+/* PREVIEW: each card rises and grows into place, then sticks; the next one slides over it and the one underneath sinks back. Big lines light up word by word. */
 (function(){const S=[...document.querySelectorAll("section.s")];
- const heads=S.map(sec=>{const h=sec.querySelector("h2");if(!h)return null;const ws=h.textContent.split(/\s+/).filter(Boolean);h.innerHTML=ws.map(w=>`<span class="w">${w}</span>`).join(" ");return [h,[...h.querySelectorAll(".w")]]});
- let req=0;const tick=()=>{req=0;const vh=innerHeight;S.forEach((sec,i)=>{const r=sec.getBoundingClientRect();sec.style.setProperty("--stick",Math.min(90,vh-sec.offsetHeight-20)+"px");const nx=S[i+1];if(nx){const nr=nx.getBoundingClientRect();sec.style.setProperty("--under",Math.max(0,Math.min(1,(vh-nr.top)/vh)).toFixed(3))}else sec.style.setProperty("--under",0);
-  const p=Math.max(0,Math.min(1,(vh*1.05-r.top)/(vh*.55)));sec.style.setProperty("--p",p.toFixed(3));
-  const H=heads[i];if(H){const q=Math.max(0,Math.min(1,(vh*.85-r.top)/(vh*.5)));H[1].forEach((w,k)=>w.classList.toggle("on",k<Math.ceil(q*H[1].length)))}})};
+ const heads=S.map(sec=>{const h=sec.querySelector("h2");if(!h)return null;const ws=h.textContent.split(/\s+/).filter(Boolean);h.innerHTML=ws.map(w=>`<span class="w">${w}</span>`).join(" ");return [...h.querySelectorAll(".w")]});
+ let req=0;const tick=()=>{req=0;const vh=innerHeight;S.forEach((sec,i)=>{const r=sec.getBoundingClientRect();sec.style.setProperty("--stick",Math.min(12,vh-sec.offsetHeight-12)+"px");
+  sec.style.setProperty("--p",Math.max(0,Math.min(1,(vh*1.05-r.top)/(vh*.55))).toFixed(3));
+  const nx=S[i+1];sec.style.setProperty("--under",nx?Math.max(0,Math.min(1,(vh-nx.getBoundingClientRect().top)/vh)).toFixed(3):0);
+  const H=heads[i];if(H){const q=Math.max(0,Math.min(1,(vh*.85-r.top)/(vh*.5)));H.forEach((w,k)=>w.classList.toggle("on",k<Math.ceil(q*H.length)))}})};
  addEventListener("scroll",()=>{if(!req)req=requestAnimationFrame(tick)},{passive:true});addEventListener("resize",tick);tick()})();
-</script>
-<script>
-/* PREVIEW: the live card. Each camera shows a still at once; the live picture only shows once it has been playing for 4 s
-   (YouTube's title is gone by then). Whenever a camera is paused, ended or not started, the still covers it straight away, so YouTube's own screens never show. */
+/* PREVIEW: the live card. A still shows at once; the live picture only shows once it has played for 4 s, and the still covers it again the moment it stops, so YouTube's own screens never show. */
 (function(){const all=[];
  const mk=host=>{const o={host,p:null,since:0,bad:0};o.p=new YT.Player(host.querySelector(".yt span"),{host:"https://www.youtube-nocookie.com",videoId:host.dataset.cam,width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},events:{
   onReady:e=>{e.target.mute();e.target.playVideo()},
