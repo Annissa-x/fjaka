@@ -247,7 +247,7 @@ body.peek header.solid{background:transparent}
 .lens .still{z-index:1}.lens .lensvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;opacity:0;transition:opacity 1.2s ease;pointer-events:none}.lens .lensvid.ok{opacity:1}
 .lens .lensyt{z-index:3}.lens .rim{z-index:4}.lens b{z-index:5}
 .film .duo.one{grid-template-columns:1fr;max-width:960px;margin:0 auto}
-.cam .wy{position:absolute;inset:0;overflow:hidden;pointer-events:none}.cam .wy iframe{position:absolute;left:50%;top:50%;width:100%;height:calc(100% + 44px);transform:translate(-50%,calc(-50% - 22px)) scale(1.3);border:0;pointer-events:none}
+.cam .wy{position:absolute;inset:0;overflow:hidden;pointer-events:none}.cam .wy iframe{position:absolute;left:50%;top:50%;width:100%;height:calc(100% + 50px);transform:translate(-50%,calc(-50% - 25px)) scale(1.34);border:0;pointer-events:none}
 .lens .lensgr{position:absolute;inset:0;overflow:hidden;z-index:3;opacity:0;transition:opacity 1.8s ease;pointer-events:none}.lens .lensgr.show{opacity:1}.lens .lensgr iframe{position:absolute;left:50%;top:50%;width:100%;height:calc(100% + 44px);transform:translate(-50%,calc(-50% - 22px)) scale(1.6);border:0;pointer-events:none}
 </style>
 </head>
@@ -276,7 +276,7 @@ body.peek header.solid{background:transparent}
     <div class="ticks" id="ticks" role="group" aria-label="Scenes"></div>
   </div>
   <div class="copy">
-    <button class="lens" id="lens" aria-label="See the live cam"><span class="yt lensyt show" data-cam="-DDn7lAxR-8"><span></span></span><span class="lensgr" aria-hidden="true"><iframe src="https://webcams.windy.com/webcams/public/embed/player/1752688068/day?autoplay=1&amp;loop=1" title="Mount Olympus time-lapse" loading="lazy" tabindex="-1"></iframe></span><video class="lensvid" muted autoplay loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Rice_field_Japan_autumn.webm/Rice_field_Japan_autumn.webm.480p.vp9.webm" type="video/webm"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Rice_field_Japan_autumn.webm/Rice_field_Japan_autumn.webm.360p.mpeg4.mov" type="video/mp4"></video><span class="still"></span><span class="rim" aria-hidden="true"></span><b>Live cam</b></button>
+    <button class="lens" id="lens" aria-label="See the live cam"><span class="yt lensyt show" data-cam="-DDn7lAxR-8"><span></span></span><span class="lensgr" aria-hidden="true"><iframe src="https://webcams.windy.com/webcams/public/embed/player/1752688068/month?autoplay=1&amp;loop=1" title="Mount Olympus time-lapse" loading="lazy" tabindex="-1"></iframe></span><video class="lensvid" muted autoplay loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Rice_field_Japan_autumn.webm/Rice_field_Japan_autumn.webm.480p.vp9.webm" type="video/webm"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Rice_field_Japan_autumn.webm/Rice_field_Japan_autumn.webm.360p.mpeg4.mov" type="video/mp4"></video><span class="still"></span><span class="rim" aria-hidden="true"></span><b>Live cam</b></button>
   </div>
 </div></section>
 
@@ -368,7 +368,7 @@ body.peek header.solid{background:transparent}
   <div class="box">
     <div class="duo">
       <figure><div class="cam jp" data-cam="-DDn7lAxR-8"><div class="yt"><span></span></div><div class="cover"></div><b>Japan</b></div><figcaption>Live from the grasslands of Kusasenri, Aso, Kumamoto</figcaption></figure>
-      <figure><div class="cam gr"><div class="wy"><iframe src="https://webcams.windy.com/webcams/public/embed/player/1752688068/day?autoplay=1&amp;loop=1" title="Mount Olympus time-lapse" loading="lazy" tabindex="-1"></iframe></div><b>Greece</b></div><figcaption>The last 24 hours on Mount Olympus, above Litochoro &middot; camera by meteolive.gr via Windy.com</figcaption></figure>
+      <figure><div class="cam gr"><div class="wy"><iframe src="https://webcams.windy.com/webcams/public/embed/player/1752688068/month?autoplay=1&amp;loop=1" title="Mount Olympus time-lapse" loading="lazy" tabindex="-1"></iframe></div><b>Greece</b></div><figcaption>The last month on Mount Olympus, above Litochoro &middot; camera by meteolive.gr via Windy.com</figcaption></figure>
     </div>
     <div hidden><div id="ph"></div><video id="vid" playsinline></video><input type="file" id="pick"></div>
   </div>
@@ -1360,7 +1360,7 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
  let ready=false;window.onYouTubeIframeAPIReady=()=>{ready=true;const L=document.getElementById("lens"),sps=[...L.querySelectorAll(".lensyt")];sps.forEach(sp=>mk(sp,sp));/* the bubble only shows a camera where the sun is up (a night camera is just black); with none in daylight it keeps the still */
  const LL={"6kUEK3LVrro":[23.12,121.22],"-DDn7lAxR-8":[32.88,131.07]};
  const sunUpAt=(a,b)=>sunUp(null,[a,b]);const sunUp=(id,xy)=>{const ll=xy||LL[id];if(!ll)return true;const d=new Date(),n=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,dec=-23.44*Math.cos(2*Math.PI*(n+10)/365),utcH=d.getUTCHours()+d.getUTCMinutes()/60,ha=(utcH+ll[1]/15-12)*15,r=Math.PI/180,el=Math.asin(Math.sin(ll[0]*r)*Math.sin(dec*r)+Math.cos(ll[0]*r)*Math.cos(dec*r)*Math.cos(ha*r))/r;return el>2};
- const pick=()=>{const live=sps.filter(x=>!x.dataset.vod),day=live.filter(x=>sunUp(x.dataset.cam));const gr=L.querySelector(".lensgr");if(gr)gr.classList.toggle("show",!day.length&&sunUpAt(40.09,22.36));
+ const pick=()=>{const live=sps.filter(x=>!x.dataset.vod),day=live.filter(x=>sunUp(x.dataset.cam));const gr=L.querySelector(".lensgr");if(gr)gr.classList.toggle("show",!day.length);
  if(!day.length){/* night in Japan: Mount Olympus by day, otherwise the rice-field film underneath */sps.forEach(x=>x.classList.remove("show"));return}const cur=day.findIndex(x=>x.classList.contains("show")),nx=day[(cur+1)%day.length];if(cur<0||nx.classList.contains("playing"))sps.forEach(x=>x.classList.toggle("show",x===nx))};
  pick();setInterval(pick,18000);setTimeout(go,1500)};let want=false;
  const go=()=>{if(made)return;made=true;document.querySelectorAll(".film .cam[data-cam]").forEach(c=>mk(c))};
