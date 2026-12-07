@@ -1277,7 +1277,8 @@ if(new URLSearchParams(location.search).has("joined")){jf.querySelectorAll("labe
 {
 const btn=document.getElementById("snd"),lbl=btn.querySelector(".t");let A=null,master=null,on=false;const JOBS=[];
 // everything is scheduled ahead on the audio clock, a couple of seconds at a time, so it keeps going even if the page's timers are slowed
-function tick(){if(!A||!on)return;if(A.state!=="running")A.resume().catch(()=>{});try{JOBS.forEach(f=>f())}catch(e){}}
+const away=()=>document.hidden||!document.hasFocus();
+function tick(){if(!A||!on||away())return;if(A.state!=="running")A.resume().catch(()=>{});try{JOBS.forEach(f=>f())}catch(e){}}
 setInterval(tick,250);
 function noiseBuf(ac,sec){const b=ac.createBuffer(2,ac.sampleRate*sec,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);let p=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;p=.97*p+.03*w;d[i]=p*3+w*.15}}return b}
 function build(){A=new (window.AudioContext||window.webkitAudioContext)();master=A.createGain();master.gain.value=0;master.connect(A.destination);
@@ -1332,14 +1333,17 @@ function set(v){on=v;btn.classList.toggle("on",on);btn.setAttribute("aria-presse
 /* no on/off control: sound starts with the visitor's first tap, click or key press (browsers block sound before that) */
 /* phones: iPhones mute Web Audio when the ring/silent switch is on, unless a normal media element is playing; a silent looping clip started on the first tap puts the page in "playback" mode, and a 1-sample buffer unlocks older Safari */
 let unlocked=false;function unlock(){if(unlocked)return;unlocked=true;try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
- const el=document.createElement("audio");el.src="data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";el.loop=true;el.setAttribute("playsinline","");el.volume=.01;el.play().catch(()=>{unlocked=false});
+ const el=window.__silent=document.createElement("audio");el.src="data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";el.loop=true;el.setAttribute("playsinline","");el.volume=.01;el.play().catch(()=>{unlocked=false});
  if(A){const s=A.createBufferSource();s.buffer=A.createBuffer(1,1,22050);s.connect(A.destination);s.start(0)}}
 let userOff=false;/* the visitor turned it off with the toggle: taps elsewhere no longer bring it back */
 btn.addEventListener("click",()=>{userOff=on;set(!on);unlock()});
 const startSnd=e=>{if(e&&e.target&&btn.contains(e.target))return;if(userOff)return;if(on){if(A&&A.state!=="running")A.resume().catch(()=>{});unlock();return}set(true);unlock()};
 ["pointerdown","keydown","touchstart","touchend","click"].forEach(ev=>addEventListener(ev,startSnd,true));
-document.addEventListener("visibilitychange",()=>{if(!A)return;if(document.hidden)A.suspend();else if(on)A.resume()});
-setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catch(()=>{})},1000);
+/* the music stops whenever the visitor looks away (another tab, another window or app, minimised) and comes back when they return */
+const hush=()=>{if(A&&A.state==="running")A.suspend().catch(()=>{});try{window.__silent&&window.__silent.pause()}catch(_){}};
+const wake=()=>{if(!on||away())return;if(A&&A.state!=="running")A.resume().catch(()=>{});try{window.__silent&&window.__silent.play().catch(()=>{})}catch(_){}};
+document.addEventListener("visibilitychange",()=>document.hidden?hush():wake());addEventListener("blur",hush);addEventListener("pagehide",hush);addEventListener("focus",wake);
+setInterval(()=>{if(away())hush();else if(on&&A&&A.state!=="running")A.resume().catch(()=>{})},1000);
 }
 </script>
 <script>
