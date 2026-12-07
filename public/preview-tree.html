@@ -254,6 +254,10 @@ body[data-mf="type"] .grp .gl>*{font-family:"Courier Prime","Courier New",monosp
 .lens .lensyt.show.playing{opacity:1}
 .lens.playing .still{opacity:1}
 .lens:has(.lensyt.show.playing) .still{opacity:0;transition:opacity 1.6s ease}
+
+/* glassy pebble: a thin white line just inside the top edge, like light catching a lens */
+.lens .rim{position:absolute;inset:3px 4px;border-radius:inherit;z-index:3;pointer-events:none;border-top:1.6px solid #ffffffe6;border-left:1px solid #ffffff80;border-right:1px solid #ffffff40;-webkit-mask:linear-gradient(#000 0 45%,transparent 70%);mask:linear-gradient(#000 0 45%,transparent 70%);filter:blur(.3px)}
+.lens{box-shadow:0 10px 24px -10px #0006,inset 0 0 0 1px #ffffff55}
 </style>
 </head>
 <body class="">
@@ -285,7 +289,7 @@ body[data-mf="type"] .grp .gl>*{font-family:"Courier Prime","Courier New",monosp
     <div class="ticks" id="ticks" role="group" aria-label="Scenes"></div>
   </div>
   <div class="copy">
-    <button class="lens" id="lens" aria-label="See our land, live"><span class="yt lensyt show" data-cam="6kUEK3LVrro"><span></span></span><span class="yt lensyt" data-cam="-DDn7lAxR-8"><span></span></span><span class="still"></span><b>Our land</b></button>
+    <button class="lens" id="lens" aria-label="See our land, live"><span class="yt lensyt show" data-cam="6kUEK3LVrro"><span></span></span><span class="yt lensyt" data-cam="-DDn7lAxR-8"><span></span></span><span class="still"></span><span class="rim" aria-hidden="true"></span><b>Our land</b></button>
   </div>
 </div></section>
 
