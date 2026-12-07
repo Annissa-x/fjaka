@@ -1307,6 +1307,8 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
  setInterval(()=>{const t=performance.now();for(const o of all){let st=-1;try{st=o.p.getPlayerState()}catch(_){continue}
   if(st===1){o.bad=0;if(!o.since)o.since=t;if(t-o.since>4000)o.host.classList.add("playing")}
   else{o.since=0;if(st===3){if(!o.bad)o.bad=t;if(t-o.bad>3000)o.host.classList.remove("playing")}else{o.host.classList.remove("playing");o.bad=0;try{o.p.playVideo()}catch(_){}}}}},250);
+ /* some browsers (Brave, Safari in low power mode) block autoplay until the visitor touches the page: start every camera on the first tap, click, key or scroll */
+ const kick=()=>{for(const o of all){try{o.p.mute();o.p.playVideo()}catch(_){}}};["pointerdown","touchstart","keydown","wheel","scroll"].forEach(ev=>addEventListener(ev,kick,{passive:true}));
  let ready=false;window.onYouTubeIframeAPIReady=()=>{ready=true;const L=document.getElementById("lens"),sp=L.querySelector(".lensyt");mk(L,sp);if(want)go()};let want=false;
  const go=()=>{if(made)return;made=true;document.querySelectorAll(".film .cam").forEach(mk)};
  document.getElementById("lens").addEventListener("click",()=>{want=true;if(ready)go()});
