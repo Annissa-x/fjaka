@@ -218,11 +218,12 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 .lens:has(.lensyt.show.playing) .still{opacity:0;transition:opacity 1.6s ease}
 
 /* glassy pebble: a thin white line just inside the top edge, like light catching a lens */
-.lens .rim{position:absolute;inset:3px 4px;border-radius:inherit;z-index:3;pointer-events:none;border-top:1.6px solid #ffffffe6;border-left:1px solid #ffffff80;border-right:1px solid #ffffff40;-webkit-mask:linear-gradient(#000 0 45%,transparent 70%);mask:linear-gradient(#000 0 45%,transparent 70%);filter:blur(.3px)}
-.lens{box-shadow:0 10px 24px -10px #0006,inset 0 0 0 1px #ffffff55}
+.lens .rim{position:absolute;inset:9% 6% 3% 6%;border-radius:inherit;z-index:3;pointer-events:none;box-shadow:inset 3px 4px 2px -1px #fffc}
+.lens{box-shadow:none}
 
 /* no white glare over the bubble (she disliked it); only the thin top line stays */
-.lens::after{display:none}
+.lens::before{display:none}
+.lens::after{display:block;background:none;mix-blend-mode:normal;border-radius:inherit;pointer-events:none;box-shadow:inset 1px 1px 0 0 #fffffff2,inset 12px 12px 14px -6px #ffffff29,inset 0 0 3px 0 #141210b3,inset -5px -6px 14px 0 #14121080}
 </style>
 </head>
 <body class="">
