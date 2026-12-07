@@ -241,6 +241,8 @@ body.peek header.solid{background:transparent}
 .lens.night .lensyt{opacity:0!important}.lens.night .still{opacity:1!important}
 .cam .cover{background:#0d0d0c;animation:none}
 .cam .go,.cam .tapnote{display:none!important}
+.cam.tap .yt,.cam.tap .yt iframe{pointer-events:none!important}.cam.tap .cover{opacity:1}.cam.tap.playing .cover{opacity:0}.cam .cover{cursor:default}
+.cam b::before{animation:none!important}
 </style>
 </head>
 <body class="">
@@ -1357,7 +1359,7 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
  const go=()=>{if(made)return;made=true;document.querySelectorAll(".film .cam").forEach(c=>mk(c))};
  /* the still itself starts the camera when tapped, and the Watch live button appears after 8 s even if YouTube never answered */
  document.querySelectorAll(".film .cam").forEach(c=>{const tapStart=()=>{if(!ready){plain();return}if(!made)go();for(const x of all){try{x.p.mute();x.p.playVideo()}catch(_){}}setTimeout(()=>{if(!c.classList.contains("playing"))c.classList.add("tap")},1500)};
-  c.querySelector(".cover").addEventListener("click",tapStart);
+  
   const g=c.querySelector(".go");if(g)g.addEventListener("click",tapStart)});
  document.getElementById("lens").addEventListener("click",()=>setTimeout(()=>document.querySelectorAll(".film .cam:not(.playing)").forEach(c=>c.classList.add("stuck")),8000));
  /* if the browser blocks YouTube's player script, show plain embedded players the visitor can tap */
