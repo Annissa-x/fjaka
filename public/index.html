@@ -237,6 +237,8 @@ body.peek #peek{opacity:1}body.peek #peek img{transform:scale(1.09)}
 body.peek #peek .lines p{opacity:1;transform:none}body.peek #peek .lines p+p{transition-delay:.15s}
 body.peek header .bar a,body.peek header .bar button.link{color:#fff}body.peek .bar a.mark{-webkit-text-stroke-color:#fff}
 body.peek header.solid{background:transparent}
+.lens:focus,.lens:focus-visible{outline:none}
+.lens.night .lensyt{opacity:0!important}.lens.night .still{opacity:1!important;inset:0;animation:none;filter:none;background:#0d0d0c url(https://i.ytimg.com/vi/6kUEK3LVrro/hqdefault_live.jpg) no-repeat 100% 72%/230% auto}
 </style>
 </head>
 <body class="">
@@ -1345,7 +1347,11 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
   else{o.since=0;if(t-o.made>8000)o.host.classList.add("stuck");if(st===3){if(!o.bad)o.bad=t;if(t-o.bad>3000)o.host.classList.remove("playing")}else{o.host.classList.remove("playing");o.bad=0;try{o.p.playVideo()}catch(_){}}}}},250);
  /* some browsers (Brave, Safari in low power mode) block autoplay until the visitor touches the page: start every camera on the first tap, click, key or scroll */
  const kick=()=>{for(const o of all){try{o.p.mute();o.p.playVideo()}catch(_){}}};["pointerdown","touchstart","keydown","wheel","scroll"].forEach(ev=>addEventListener(ev,kick,{passive:true}));
- let ready=false;window.onYouTubeIframeAPIReady=()=>{ready=true;const L=document.getElementById("lens"),sps=[...L.querySelectorAll(".lensyt")];sps.forEach(sp=>mk(sp,sp));setInterval(()=>{const cur=sps.findIndex(x=>x.classList.contains("show")),nx=sps[(cur+1)%sps.length];if(nx.classList.contains("playing")){sps.forEach(x=>x.classList.toggle("show",x===nx))}},18000);if(want)go()};let want=false;
+ let ready=false;window.onYouTubeIframeAPIReady=()=>{ready=true;const L=document.getElementById("lens"),sps=[...L.querySelectorAll(".lensyt")];sps.forEach(sp=>mk(sp,sp));/* the bubble only shows a camera where the sun is up (a night camera is just black); with none in daylight it keeps the still */
+ const LL={"6kUEK3LVrro":[23.12,121.22],"-DDn7lAxR-8":[32.88,131.07]};
+ const sunUp=id=>{const ll=LL[id];if(!ll)return true;const d=new Date(),n=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,dec=-23.44*Math.cos(2*Math.PI*(n+10)/365),utcH=d.getUTCHours()+d.getUTCMinutes()/60,ha=(utcH+ll[1]/15-12)*15,r=Math.PI/180,el=Math.asin(Math.sin(ll[0]*r)*Math.sin(dec*r)+Math.cos(ll[0]*r)*Math.cos(dec*r)*Math.cos(ha*r))/r;return el>2};
+ const pick=()=>{const day=sps.filter(x=>sunUp(x.dataset.cam));L.classList.toggle("night",!day.length);if(!day.length)return;const cur=day.findIndex(x=>x.classList.contains("show")),nx=day[(cur+1)%day.length];if(cur<0||nx.classList.contains("playing"))sps.forEach(x=>x.classList.toggle("show",x===nx))};
+ pick();setInterval(pick,18000);if(want)go()};let want=false;
  const go=()=>{if(made)return;made=true;document.querySelectorAll(".film .cam").forEach(c=>mk(c))};
  /* the still itself starts the camera when tapped, and the Watch live button appears after 8 s even if YouTube never answered */
  document.querySelectorAll(".film .cam").forEach(c=>{const tapStart=()=>{if(!ready){plain();return}if(!made)go();for(const x of all){try{x.p.mute();x.p.playVideo()}catch(_){}}setTimeout(()=>{if(!c.classList.contains("playing"))c.classList.add("tap")},1500)};
