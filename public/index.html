@@ -195,7 +195,7 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 .film figcaption{margin-top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;line-height:1.5}
 .cam{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
 .cam .yt{position:absolute;inset:0;overflow:hidden;pointer-events:none}.cam .yt iframe{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.75);border:0;pointer-events:none}
-.cam .cover{position:absolute;inset:0;background:#0d0d0c no-repeat 100% 72%/230% auto}.cam.playing .cover{opacity:0;transition:opacity 1.6s ease}
+.cam .cover{position:absolute;inset:0;cursor:pointer;background:#0d0d0c no-repeat 100% 72%/230% auto}.cam.playing .cover{opacity:0;transition:opacity 1.6s ease}
 .cam.jp .cover{background-image:url(https://i.ytimg.com/vi/-DDn7lAxR-8/hqdefault_live.jpg)}
 .cam.tw .cover{background-image:url(https://i.ytimg.com/vi/6kUEK3LVrro/hqdefault_live.jpg)}
 .cam b{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:500;color:#fff;letter-spacing:.04em;text-shadow:0 1px 4px #0009;display:flex;align-items:center;gap:7px}
@@ -224,12 +224,26 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 /* no white glare over the bubble (she disliked it); only the thin top line stays */
 .lens::before{display:none}
 .lens::after{display:block;background:none;mix-blend-mode:normal;border-radius:inherit;pointer-events:none;box-shadow:inset 1px 1px 0 0 #fffffff2,inset 12px 12px 14px -6px #ffffff29,inset 0 0 3px 0 #141210b3,inset -5px -6px 14px 0 #14121080}
+
+/* logo hover: the letters hold still and a photo of the land fills the page, with a few lines over it */
+.bar a.mark:hover span,.bar a.mark:focus-visible span{animation:none}
+#peek{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .7s ease;background:#1a1917}
+#peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.22) saturate(.88) contrast(1.04) brightness(.9);transform:scale(1.02);transition:transform 7s cubic-bezier(.2,.6,.2,1)}
+#peek::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#0000 30%,#0000 45%,#000a)}
+#peek .lines{position:absolute;left:max(3vw,16px);right:max(3vw,16px);bottom:clamp(28px,6vh,64px);z-index:1;max-width:min(980px,90vw);color:#fff;font-size:clamp(26px,3.6vw,54px);line-height:1.08;letter-spacing:-.025em;font-weight:400}
+#peek .lines p{margin:0;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+#peek .credit{position:absolute;right:max(3vw,16px);bottom:10px;z-index:1;font-size:10px;color:#fff9;letter-spacing:.02em}
+body.peek #peek{opacity:1}body.peek #peek img{transform:scale(1.09)}
+body.peek #peek .lines p{opacity:1;transform:none}body.peek #peek .lines p+p{transition-delay:.15s}
+body.peek header .bar a,body.peek header .bar button.link{color:#fff}body.peek .bar a.mark{-webkit-text-stroke-color:#fff}
+body.peek header.solid{background:transparent}
 </style>
 </head>
 <body class="">
 <canvas id="art" aria-hidden="true"></canvas>
 <div class="grain"></div>
 
+<div id="peek" aria-hidden="true"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Patchwork_hills_-_biei_-_panoramio.jpg/1920px-Patchwork_hills_-_biei_-_panoramio.jpg" alt="" loading="lazy" decoding="async"><div class="lines"><p>Fjaka: a dreamy state born from contentedness in one's life.</p><p>Somewhere like the hills of Hokkaido, people and self-improving AI live side by side.</p></div><span class="credit">Biei, Hokkaido. Photo: taku-k, CC BY 3.0</span></div>
 <header id="top">
   <div class="bar">
     <nav aria-hidden="true"></nav>
@@ -341,8 +355,8 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
   <button class="x" aria-label="Close film">×</button>
   <div class="box">
     <div class="duo">
-      <figure><div class="cam jp" data-cam="-DDn7lAxR-8"><div class="yt"><span></span></div><div class="cover"></div><b>Japan</b></div><figcaption>Live from the grasslands of Kusasenri, Aso, Kumamoto</figcaption></figure>
-      <figure><div class="cam tw" data-cam="6kUEK3LVrro"><div class="yt"><span></span></div><div class="cover"></div><b>Taiwan</b></div><figcaption>Live from the rice fields of Chishang, Taitung &middot; public camera by Taitung County</figcaption></figure>
+      <figure><div class="cam jp" data-cam="-DDn7lAxR-8"><div class="yt"><span></span></div><div class="cover"></div><button type="button" class="go">Watch live</button><span class="tapnote">Tap the picture to start the live view</span><b>Japan</b></div><figcaption>Live from the grasslands of Kusasenri, Aso, Kumamoto</figcaption></figure>
+      <figure><div class="cam tw" data-cam="6kUEK3LVrro"><div class="yt"><span></span></div><div class="cover"></div><button type="button" class="go">Watch live</button><span class="tapnote">Tap the picture to start the live view</span><b>Taiwan</b></div><figcaption>Live from the rice fields of Chishang, Taitung &middot; public camera by Taitung County</figcaption></figure>
     </div>
     <div hidden><div id="ph"></div><video id="vid" playsinline></video><input type="file" id="pick"></div>
   </div>
@@ -1323,7 +1337,7 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
   onReady:e=>{e.target.mute();e.target.playVideo()},
   onStateChange:e=>{o.log.push(e.data);if(e.data===1){if(!o.since)o.since=performance.now();o.bad=0}else{o.since=0;if(e.data!==3)host.classList.remove("playing")}}}});o.made=performance.now();o.log=[];all.push(o);
   /* if the browser blocks the camera, offer a small "Watch live" button; a tap on it starts the camera, and if that is still blocked the picture itself becomes tappable */
-  if(host.classList.contains("cam")&&!host.querySelector(".go")){const g=document.createElement("button");g.type="button";g.className="go";g.textContent="Watch live";const n=document.createElement("span");n.className="tapnote";n.textContent="Tap the picture to start the live view";host.append(g,n);
+  if(false){const g=document.createElement("button");g.type="button";g.className="go";g.textContent="Watch live";const n=document.createElement("span");n.className="tapnote";n.textContent="Tap the picture to start the live view";host.append(g,n);
    g.addEventListener("click",ev=>{ev.stopPropagation();for(const x of all){try{x.p.mute();x.p.playVideo()}catch(_){}}setTimeout(()=>{if(!host.classList.contains("playing")&&!o.since)host.classList.add("tap")},1500)})}};
  window.__cams=all;
  setInterval(()=>{const t=performance.now();for(const o of all){let st=-1;try{st=o.p.getPlayerState()}catch(_){continue}
@@ -1333,10 +1347,22 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
  const kick=()=>{for(const o of all){try{o.p.mute();o.p.playVideo()}catch(_){}}};["pointerdown","touchstart","keydown","wheel","scroll"].forEach(ev=>addEventListener(ev,kick,{passive:true}));
  let ready=false;window.onYouTubeIframeAPIReady=()=>{ready=true;const L=document.getElementById("lens"),sps=[...L.querySelectorAll(".lensyt")];sps.forEach(sp=>mk(sp,sp));setInterval(()=>{const cur=sps.findIndex(x=>x.classList.contains("show")),nx=sps[(cur+1)%sps.length];if(nx.classList.contains("playing")){sps.forEach(x=>x.classList.toggle("show",x===nx))}},18000);if(want)go()};let want=false;
  const go=()=>{if(made)return;made=true;document.querySelectorAll(".film .cam").forEach(c=>mk(c))};
+ /* the still itself starts the camera when tapped, and the Watch live button appears after 8 s even if YouTube never answered */
+ document.querySelectorAll(".film .cam").forEach(c=>{const tapStart=()=>{if(!ready){plain();return}if(!made)go();for(const x of all){try{x.p.mute();x.p.playVideo()}catch(_){}}setTimeout(()=>{if(!c.classList.contains("playing"))c.classList.add("tap")},1500)};
+  c.querySelector(".cover").addEventListener("click",tapStart);
+  const g=c.querySelector(".go");if(g)g.addEventListener("click",tapStart)});
+ document.getElementById("lens").addEventListener("click",()=>setTimeout(()=>document.querySelectorAll(".film .cam:not(.playing)").forEach(c=>c.classList.add("stuck")),8000));
  /* if the browser blocks YouTube's player script, show plain embedded players the visitor can tap */
  const plain=()=>{document.querySelectorAll(".film .cam").forEach(c=>{if(c.querySelector("iframe"))return;const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+c.dataset.cam+"?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3";f.allow="autoplay; encrypted-media";f.title="Live camera";c.querySelector(".yt span").replaceWith(f);c.classList.add("tap")})};
  document.getElementById("lens").addEventListener("click",()=>{want=true;if(ready)go();else if(window.__camsBlocked)plain();else setTimeout(()=>{if(!ready)plain()},6000)});
  const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=()=>{window.__camsBlocked=true};document.head.appendChild(t)})();
+</script>
+<script>
+/* logo hover shows the land */
+(function(){const m=document.querySelector(".bar a.mark"),b=document.body;if(!m||!matchMedia("(hover:hover)").matches)return;
+ const img=document.querySelector("#peek img");img.loading="eager";
+ const on=()=>b.classList.add("peek"),off=()=>b.classList.remove("peek");
+ m.addEventListener("mouseenter",on);m.addEventListener("mouseleave",off);m.addEventListener("focus",on);m.addEventListener("blur",off);m.addEventListener("click",off)})();
 </script>
 </body>
 </html>
