@@ -276,7 +276,7 @@ body.peek header.solid{background:transparent}
     <div class="ticks" id="ticks" role="group" aria-label="Scenes"></div>
   </div>
   <div class="copy">
-    <button class="lens" id="lens" aria-label="See the live cam"><span class="yt lensyt show" data-cam="-DDn7lAxR-8"><span></span></span><span class="yt lensyt" data-cam="S47m7v7NgWk"><span></span></span><video class="lensvid" muted autoplay loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Rice_field_Japan_autumn.webm/Rice_field_Japan_autumn.webm.480p.vp9.webm" type="video/webm"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Rice_field_Japan_autumn.webm/Rice_field_Japan_autumn.webm.360p.mpeg4.mov" type="video/mp4"></video><span class="still"></span><span class="rim" aria-hidden="true"></span><b>Live cam</b></button>
+    <button class="lens" id="lens" aria-label="See the live cam"><span class="yt lensyt show" data-cam="-DDn7lAxR-8"><span></span></span><span class="yt lensyt" data-cam="S47m7v7NgWk"><span></span></span><span class="still"></span><span class="rim" aria-hidden="true"></span><b>Live cam</b></button>
   </div>
 </div></section>
 
@@ -332,7 +332,7 @@ body.peek header.solid{background:transparent}
     <div><h4>Explore</h4><a href="#home">Mission</a><a href="#vision">Vision</a><a href="#beliefs">Beliefs</a><a href="#field-notes">Field notes</a></div>
     <div><h4>Join</h4><a href="#join">Greet your neighbours</a><h4 style="margin-top:18px">Contact</h4><a href="#" id="hello2">Say hello</a></div>
   </div>
-  <p class="fine">Preview with placeholder name and text. © 2026 FJAKA. Rice field film: Shironsilentpond, CC BY 4.0. Hokkaido photo: taku-k, CC BY 3.0.</p>
+  <p class="fine">Preview with placeholder name and text. © 2026 FJAKA. Hokkaido photo: taku-k, CC BY 3.0.</p>
 </footer>
 
 <div class="scrim" id="scrim"></div>
@@ -1364,7 +1364,7 @@ setInterval(()=>{if(away())hush();else if(on&&A&&A.state!=="running")A.resume().
  let ready=false;window.onYouTubeIframeAPIReady=()=>{ready=true;const L=document.getElementById("lens"),sps=[...L.querySelectorAll(".lensyt")];sps.forEach(sp=>mk(sp,sp));/* the bubble only shows a camera where the sun is up (a night camera is just black); with none in daylight it keeps the still */
  const LL={"S47m7v7NgWk":[35.36,25.05],"6kUEK3LVrro":[23.12,121.22],"-DDn7lAxR-8":[32.88,131.07]};
  const sunUpAt=(a,b)=>sunUp(null,[a,b]);const sunUp=(id,xy)=>{const ll=xy||LL[id];if(!ll)return true;const d=new Date(),n=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,dec=-23.44*Math.cos(2*Math.PI*(n+10)/365),utcH=d.getUTCHours()+d.getUTCMinutes()/60,ha=(utcH+ll[1]/15-12)*15,r=Math.PI/180,el=Math.asin(Math.sin(ll[0]*r)*Math.sin(dec*r)+Math.cos(ll[0]*r)*Math.cos(dec*r)*Math.cos(ha*r))/r;return el>2};
- const pick=()=>{const live=sps.filter(x=>!x.dataset.vod),day=live.filter(x=>sunUp(x.dataset.cam));if(!day.length){/* night in Japan and Crete: the rice-field film underneath */sps.forEach(x=>x.classList.remove("show"));return}const cur=day.findIndex(x=>x.classList.contains("show")),nx=day[(cur+1)%day.length];if(cur<0||nx.classList.contains("playing"))sps.forEach(x=>x.classList.toggle("show",x===nx))};
+ const pick=()=>{const live=sps.filter(x=>!x.dataset.vod),day0=live.filter(x=>sunUp(x.dataset.cam)),day=day0.length?day0:live;/* if it is night at every camera, still show the real live streams (never a stand-in film) */const cur=day.findIndex(x=>x.classList.contains("show")),nx=day[(cur+1)%day.length];if(cur<0||nx.classList.contains("playing"))sps.forEach(x=>x.classList.toggle("show",x===nx))};
  pick();setInterval(pick,18000);setTimeout(go,1500)};let want=false;
  const go=()=>{if(made)return;made=true;document.querySelectorAll(".film .cam[data-cam]").forEach(c=>mk(c))};
  /* the still itself starts the camera when tapped, and the Watch live button appears after 8 s even if YouTube never answered */
