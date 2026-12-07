@@ -199,6 +199,10 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 .cam.jp .cover{background-image:url(https://i.ytimg.com/vi/-DDn7lAxR-8/hqdefault_live.jpg)}
 .cam.tw .cover{background-image:url(https://i.ytimg.com/vi/6kUEK3LVrro/hqdefault_live.jpg)}
 .cam b{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:500;color:#fff;letter-spacing:.04em;text-shadow:0 1px 4px #0009;display:flex;align-items:center;gap:7px}
+.cam .go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;align-items:center;gap:9px;padding:10px 18px;border:1px solid #fff9;border-radius:999px;background:#0006;color:#fff;font:500 13px/1 inherit;letter-spacing:.04em;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:3}.cam .go::before{content:"";border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.cam.stuck:not(.playing):not(.tap) .go{display:flex}
+.cam.tap .yt,.cam.tap .yt iframe{pointer-events:auto}.cam.tap .cover{opacity:0;pointer-events:none}.cam.tap .tapnote{display:block}
+.cam .tapnote{display:none;position:absolute;left:0;right:0;top:10px;text-align:center;color:#fff;font-size:12px;letter-spacing:.04em;text-shadow:0 1px 4px #000c;pointer-events:none;z-index:3}
 .cam b::before{content:"";width:7px;height:7px;border-radius:50%;background:#e8792b;box-shadow:0 0 0 3px #e8792b44;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px #e8792b00}}
 @media(max-width:700px){.film .duo{grid-template-columns:1fr;gap:14px}}
@@ -1316,16 +1320,22 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
 (function(){const all=[];let made=false;
  const mk=(host,box)=>{box=box||host;const o={host,p:null,since:0,bad:0};o.p=new YT.Player(box.querySelector("span"),{host:"https://www.youtube-nocookie.com",videoId:box.dataset.cam,width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},events:{
   onReady:e=>{e.target.mute();e.target.playVideo()},
-  onStateChange:e=>{if(e.data===1){if(!o.since)o.since=performance.now();o.bad=0}else{o.since=0;if(e.data!==3)host.classList.remove("playing")}}}});all.push(o)};
+  onStateChange:e=>{o.log.push(e.data);if(e.data===1){if(!o.since)o.since=performance.now();o.bad=0}else{o.since=0;if(e.data!==3)host.classList.remove("playing")}}}});o.made=performance.now();o.log=[];all.push(o);
+  /* if the browser blocks the camera, offer a small "Watch live" button; a tap on it starts the camera, and if that is still blocked the picture itself becomes tappable */
+  if(host.classList.contains("cam")&&!host.querySelector(".go")){const g=document.createElement("button");g.type="button";g.className="go";g.textContent="Watch live";const n=document.createElement("span");n.className="tapnote";n.textContent="Tap the picture to start the live view";host.append(g,n);
+   g.addEventListener("click",ev=>{ev.stopPropagation();for(const x of all){try{x.p.mute();x.p.playVideo()}catch(_){}}setTimeout(()=>{if(!host.classList.contains("playing")&&!o.since)host.classList.add("tap")},1500)})}};
+ window.__cams=all;
  setInterval(()=>{const t=performance.now();for(const o of all){let st=-1;try{st=o.p.getPlayerState()}catch(_){continue}
-  if(st===1){o.bad=0;if(!o.since)o.since=t;if(t-o.since>4000)o.host.classList.add("playing")}
-  else{o.since=0;if(st===3){if(!o.bad)o.bad=t;if(t-o.bad>3000)o.host.classList.remove("playing")}else{o.host.classList.remove("playing");o.bad=0;try{o.p.playVideo()}catch(_){}}}}},250);
+  if(st===1){o.bad=0;o.host.classList.remove("stuck");if(!o.since)o.since=t;if(t-o.since>4000)o.host.classList.add("playing");if(o.host.classList.contains("tap")&&t-o.since>2500)o.host.classList.remove("tap","stuck")}
+  else{o.since=0;if(t-o.made>5000)o.host.classList.add("stuck");if(st===3){if(!o.bad)o.bad=t;if(t-o.bad>3000)o.host.classList.remove("playing")}else{o.host.classList.remove("playing");o.bad=0;try{o.p.playVideo()}catch(_){}}}}},250);
  /* some browsers (Brave, Safari in low power mode) block autoplay until the visitor touches the page: start every camera on the first tap, click, key or scroll */
  const kick=()=>{for(const o of all){try{o.p.mute();o.p.playVideo()}catch(_){}}};["pointerdown","touchstart","keydown","wheel","scroll"].forEach(ev=>addEventListener(ev,kick,{passive:true}));
  let ready=false;window.onYouTubeIframeAPIReady=()=>{ready=true;const L=document.getElementById("lens"),sps=[...L.querySelectorAll(".lensyt")];sps.forEach(sp=>mk(sp,sp));setInterval(()=>{const cur=sps.findIndex(x=>x.classList.contains("show")),nx=sps[(cur+1)%sps.length];if(nx.classList.contains("playing")){sps.forEach(x=>x.classList.toggle("show",x===nx))}},18000);if(want)go()};let want=false;
  const go=()=>{if(made)return;made=true;document.querySelectorAll(".film .cam").forEach(mk)};
- document.getElementById("lens").addEventListener("click",()=>{want=true;if(ready)go()});
- const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t)})();
+ /* if the browser blocks YouTube's player script, show plain embedded players the visitor can tap */
+ const plain=()=>{document.querySelectorAll(".film .cam").forEach(c=>{if(c.querySelector("iframe"))return;const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+c.dataset.cam+"?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3";f.allow="autoplay; encrypted-media";f.title="Live camera";c.querySelector(".yt span").replaceWith(f);c.classList.add("tap")})};
+ document.getElementById("lens").addEventListener("click",()=>{want=true;if(ready)go();else if(window.__camsBlocked)plain();else setTimeout(()=>{if(!ready)plain()},6000)});
+ const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=()=>{window.__camsBlocked=true};document.head.appendChild(t)})();
 </script>
 </body>
 </html>
