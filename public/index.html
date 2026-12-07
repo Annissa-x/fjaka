@@ -247,8 +247,8 @@ body.peek header.solid{background:transparent}
 .lens .still{z-index:1}.lens .lensvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;opacity:0;transition:opacity 1.2s ease;pointer-events:none}.lens .lensvid.ok{opacity:1}
 .lens .lensyt{z-index:3}.lens .rim{z-index:4}.lens b{z-index:5}
 .film .duo.one{grid-template-columns:1fr;max-width:960px;margin:0 auto}
-.cam .wy{position:absolute;inset:0;overflow:hidden;pointer-events:none}.cam .wy iframe{position:absolute;left:50%;top:50%;width:100%;height:calc(100% + 50px);transform:translate(-50%,calc(-50% - 25px)) translateY(3%) scale(1.42);border:0;pointer-events:none}
-.lens .lensgr{position:absolute;inset:0;overflow:hidden;z-index:3;opacity:0;transition:opacity 1.8s ease;pointer-events:none}.lens .lensgr.show{opacity:1}.lens .lensgr iframe{position:absolute;left:50%;top:50%;width:360px;height:252px;transform:translate(-50%,-50%) translateY(calc(-14px * var(--gs,.5))) scale(var(--gs,.5));border:0;pointer-events:none}
+.cam .wy{position:absolute;inset:0;overflow:hidden;pointer-events:none}.cam .wy iframe{position:absolute;left:-16.7%;top:-13.4%;width:133.4%;height:calc(133.4% + 50px);border:0;pointer-events:none}
+.lens .lensgr{position:absolute;inset:0;overflow:hidden;z-index:3;opacity:0;transition:opacity 1.8s ease;pointer-events:none}.lens .lensgr.show{opacity:1}.lens .lensgr iframe{position:absolute;left:50%;top:0;width:360px;height:252px;transform-origin:50% 0;transform:translate(-50%,var(--gy,0px)) scale(var(--gs,.5));border:0;pointer-events:none}
 </style>
 </head>
 <body class="">
@@ -1389,7 +1389,7 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
 </script>
 <script>
 /* the Olympus player needs at least 200x110 px, so it renders at 360px and is scaled to the bubble */
-(function(){const L=document.getElementById("lens");if(!L)return;const f=()=>L.style.setProperty("--gs",(L.clientWidth/360*1.45).toFixed(3));f();addEventListener("resize",f)})();
+(function(){const L=document.getElementById("lens");if(!L)return;const f=()=>{L.style.setProperty("--gs",(L.clientWidth*1.334/360).toFixed(4));L.style.setProperty("--gy",(-0.134*L.clientHeight).toFixed(1)+"px")};f();addEventListener("resize",f)})();
 </script>
 </body>
 </html>
