@@ -1331,7 +1331,7 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
  /* some browsers (Brave, Safari in low power mode) block autoplay until the visitor touches the page: start every camera on the first tap, click, key or scroll */
  const kick=()=>{for(const o of all){try{o.p.mute();o.p.playVideo()}catch(_){}}};["pointerdown","touchstart","keydown","wheel","scroll"].forEach(ev=>addEventListener(ev,kick,{passive:true}));
  let ready=false;window.onYouTubeIframeAPIReady=()=>{ready=true;const L=document.getElementById("lens"),sps=[...L.querySelectorAll(".lensyt")];sps.forEach(sp=>mk(sp,sp));setInterval(()=>{const cur=sps.findIndex(x=>x.classList.contains("show")),nx=sps[(cur+1)%sps.length];if(nx.classList.contains("playing")){sps.forEach(x=>x.classList.toggle("show",x===nx))}},18000);if(want)go()};let want=false;
- const go=()=>{if(made)return;made=true;document.querySelectorAll(".film .cam").forEach(mk)};
+ const go=()=>{if(made)return;made=true;document.querySelectorAll(".film .cam").forEach(c=>mk(c))};
  /* if the browser blocks YouTube's player script, show plain embedded players the visitor can tap */
  const plain=()=>{document.querySelectorAll(".film .cam").forEach(c=>{if(c.querySelector("iframe"))return;const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+c.dataset.cam+"?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3";f.allow="autoplay; encrypted-media";f.title="Live camera";c.querySelector(".yt span").replaceWith(f);c.classList.add("tap")})};
  document.getElementById("lens").addEventListener("click",()=>{want=true;if(ready)go();else if(window.__camsBlocked)plain();else setTimeout(()=>{if(!ready)plain()},6000)});
