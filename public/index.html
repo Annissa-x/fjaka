@@ -268,7 +268,7 @@ body.peek header.solid{background:transparent}
     <div class="ticks" id="ticks" role="group" aria-label="Scenes"></div>
   </div>
   <div class="copy">
-    <button class="lens" id="lens" aria-label="See our land, live"><span class="yt lensyt show" data-cam="6kUEK3LVrro"><span></span></span><span class="yt lensyt" data-cam="-DDn7lAxR-8"><span></span></span><span class="still"></span><span class="rim" aria-hidden="true"></span><b>Our land</b></button>
+    <button class="lens" id="lens" aria-label="See the live cam"><span class="yt lensyt show" data-cam="6kUEK3LVrro"><span></span></span><span class="yt lensyt" data-cam="-DDn7lAxR-8"><span></span></span><span class="yt lensyt" data-cam="UtkAzv8FCWY" data-vod="1"><span></span></span><span class="still"></span><span class="rim" aria-hidden="true"></span><b>Live cam</b></button>
   </div>
 </div></section>
 
@@ -1337,7 +1337,7 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
 <script>
 /* Our land: the two live cameras start when the window first opens. The live picture shows only once it has played for 4 s (YouTube's title has gone by then); whenever a camera stops, the still covers it straight away. */
 (function(){const all=[];let made=false;
- const mk=(host,box)=>{box=box||host;const o={host,p:null,since:0,bad:0};o.p=new YT.Player(box.querySelector("span"),{host:"https://www.youtube-nocookie.com",videoId:box.dataset.cam,width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},events:{
+ const mk=(host,box)=>{box=box||host;const o={host,p:null,since:0,bad:0};o.p=new YT.Player(box.querySelector("span"),{host:"https://www.youtube-nocookie.com",videoId:box.dataset.cam,width:"100%",height:"100%",playerVars:{...(box.dataset.vod?{loop:1,playlist:box.dataset.cam,start:25}:{}),autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},events:{
   onReady:e=>{e.target.mute();e.target.playVideo()},
   onStateChange:e=>{o.log.push(e.data);if(e.data===1){if(!o.since)o.since=performance.now();o.bad=0}else{o.since=0;if(e.data!==3)host.classList.remove("playing")}}}});o.made=performance.now();o.log=[];all.push(o);
   /* if the browser blocks the camera, offer a small "Watch live" button; a tap on it starts the camera, and if that is still blocked the picture itself becomes tappable */
@@ -1352,7 +1352,7 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
  let ready=false;window.onYouTubeIframeAPIReady=()=>{ready=true;const L=document.getElementById("lens"),sps=[...L.querySelectorAll(".lensyt")];sps.forEach(sp=>mk(sp,sp));/* the bubble only shows a camera where the sun is up (a night camera is just black); with none in daylight it keeps the still */
  const LL={"6kUEK3LVrro":[23.12,121.22],"-DDn7lAxR-8":[32.88,131.07]};
  const sunUp=id=>{const ll=LL[id];if(!ll)return true;const d=new Date(),n=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,dec=-23.44*Math.cos(2*Math.PI*(n+10)/365),utcH=d.getUTCHours()+d.getUTCMinutes()/60,ha=(utcH+ll[1]/15-12)*15,r=Math.PI/180,el=Math.asin(Math.sin(ll[0]*r)*Math.sin(dec*r)+Math.cos(ll[0]*r)*Math.cos(dec*r)*Math.cos(ha*r))/r;return el>2};
- const pick=()=>{const day=sps.filter(x=>sunUp(x.dataset.cam));L.classList.toggle("night",!day.length);if(!day.length)return;const cur=day.findIndex(x=>x.classList.contains("show")),nx=day[(cur+1)%day.length];if(cur<0||nx.classList.contains("playing"))sps.forEach(x=>x.classList.toggle("show",x===nx))};
+ const pick=()=>{const live=sps.filter(x=>!x.dataset.vod),day=live.filter(x=>sunUp(x.dataset.cam));if(!day.length){/* night at both cameras: a daytime film of the Chishang rice fields plays instead */const v=sps.find(x=>x.dataset.vod);if(v)sps.forEach(x=>x.classList.toggle("show",x===v));return}const cur=day.findIndex(x=>x.classList.contains("show")),nx=day[(cur+1)%day.length];if(cur<0||nx.classList.contains("playing"))sps.forEach(x=>x.classList.toggle("show",x===nx))};
  pick();setInterval(pick,18000);if(want)go()};let want=false;
  const go=()=>{if(made)return;made=true;document.querySelectorAll(".film .cam").forEach(c=>mk(c))};
  /* the still itself starts the camera when tapped, and the Watch live button appears after 8 s even if YouTube never answered */
