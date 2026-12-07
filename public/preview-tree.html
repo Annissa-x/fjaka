@@ -244,6 +244,10 @@ input:focus,textarea:focus{outline:none;border-color:#e9a27a}
 body[data-mf="serif"] .grp .gl>*{font-family:"EB Garamond",Garamond,serif!important;font-style:italic;font-size:16px!important;letter-spacing:0}
 body[data-mf="caps"] .grp .gl>*{font-family:"Cormorant SC","EB Garamond",serif!important;font-size:14px!important;letter-spacing:.08em}
 body[data-mf="type"] .grp .gl>*{font-family:"Courier Prime","Courier New",monospace!important;font-size:13px!important;letter-spacing:.01em}
+
+/* the Our land bubble plays the Chishang camera, cropped; its colourful still stays on top until the video has really been playing for 4 s */
+.lens .lensyt{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}.lens .lensyt iframe{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(2);border:0;pointer-events:none}
+.lens .still{z-index:1}.lens.playing .still{opacity:0;transition:opacity 1.6s ease}
 </style>
 </head>
 <body class="">
@@ -275,7 +279,7 @@ body[data-mf="type"] .grp .gl>*{font-family:"Courier Prime","Courier New",monosp
     <div class="ticks" id="ticks" role="group" aria-label="Scenes"></div>
   </div>
   <div class="copy">
-    <button class="lens" id="lens" aria-label="See our land, live"><span class="still"></span><b>Our land</b></button>
+    <button class="lens" id="lens" aria-label="See our land, live"><span class="yt lensyt" data-cam="6kUEK3LVrro"><span></span></span><span class="still"></span><b>Our land</b></button>
   </div>
 </div></section>
 
@@ -1344,13 +1348,13 @@ setInterval(()=>{if(on&&A&&!document.hidden&&A.state!=="running")A.resume().catc
 <script>
 /* Our land: the two live cameras start when the window first opens. The live picture shows only once it has played for 4 s (YouTube's title has gone by then); whenever a camera stops, the still covers it straight away. */
 (function(){const all=[];let made=false;
- const mk=host=>{const o={host,p:null,since:0,bad:0};o.p=new YT.Player(host.querySelector(".yt span"),{host:"https://www.youtube-nocookie.com",videoId:host.dataset.cam,width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},events:{
+ const mk=(host,box)=>{box=box||host;const o={host,p:null,since:0,bad:0};o.p=new YT.Player(box.querySelector("span"),{host:"https://www.youtube-nocookie.com",videoId:box.dataset.cam,width:"100%",height:"100%",playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,cc_load_policy:0},events:{
   onReady:e=>{e.target.mute();e.target.playVideo()},
   onStateChange:e=>{if(e.data===1){if(!o.since)o.since=performance.now();o.bad=0}else{o.since=0;if(e.data!==3)host.classList.remove("playing")}}}});all.push(o)};
  setInterval(()=>{const t=performance.now();for(const o of all){let st=-1;try{st=o.p.getPlayerState()}catch(_){continue}
   if(st===1){o.bad=0;if(!o.since)o.since=t;if(t-o.since>4000)o.host.classList.add("playing")}
   else{o.since=0;if(st===3){if(!o.bad)o.bad=t;if(t-o.bad>3000)o.host.classList.remove("playing")}else{o.host.classList.remove("playing");o.bad=0;try{o.p.playVideo()}catch(_){}}}}},250);
- let ready=false;window.onYouTubeIframeAPIReady=()=>{ready=true;if(want)go()};let want=false;
+ let ready=false;window.onYouTubeIframeAPIReady=()=>{ready=true;const L=document.getElementById("lens"),sp=L.querySelector(".lensyt");mk(L,sp);if(want)go()};let want=false;
  const go=()=>{if(made)return;made=true;document.querySelectorAll(".film .cam").forEach(mk)};
  document.getElementById("lens").addEventListener("click",()=>{want=true;if(ready)go()});
  const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t)})();
