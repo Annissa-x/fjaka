@@ -246,6 +246,7 @@ body.peek header.solid{background:transparent}
 .film{visibility:visible;pointer-events:none}.film.on{pointer-events:auto}
 .lens .still{z-index:1}.lens .lensvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;opacity:0;transition:opacity 1.2s ease;pointer-events:none}.lens .lensvid.ok{opacity:1}
 .lens .lensyt{z-index:3}.lens .rim{z-index:4}.lens b{z-index:5}
+.film .duo.one{grid-template-columns:1fr;max-width:960px;margin:0 auto}
 </style>
 </head>
 <body class="">
@@ -273,7 +274,7 @@ body.peek header.solid{background:transparent}
     <div class="ticks" id="ticks" role="group" aria-label="Scenes"></div>
   </div>
   <div class="copy">
-    <button class="lens" id="lens" aria-label="See the live cam"><span class="yt lensyt show" data-cam="6kUEK3LVrro"><span></span></span><span class="yt lensyt" data-cam="-DDn7lAxR-8"><span></span></span><video class="lensvid" muted autoplay loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Rice_field_Japan_autumn.webm/Rice_field_Japan_autumn.webm.480p.vp9.webm" type="video/webm"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Rice_field_Japan_autumn.webm/Rice_field_Japan_autumn.webm.360p.mpeg4.mov" type="video/mp4"></video><span class="still"></span><span class="rim" aria-hidden="true"></span><b>Live cam</b></button>
+    <button class="lens" id="lens" aria-label="See the live cam"><span class="yt lensyt show" data-cam="-DDn7lAxR-8"><span></span></span><video class="lensvid" muted autoplay loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Rice_field_Japan_autumn.webm/Rice_field_Japan_autumn.webm.480p.vp9.webm" type="video/webm"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Rice_field_Japan_autumn.webm/Rice_field_Japan_autumn.webm.360p.mpeg4.mov" type="video/mp4"></video><span class="still"></span><span class="rim" aria-hidden="true"></span><b>Live cam</b></button>
   </div>
 </div></section>
 
@@ -290,7 +291,7 @@ body.peek header.solid{background:transparent}
   <div class="cols">
     <div class="num r">01</div>
     <div class="body">
-      <h3 class="r">Inspired by the Croatian phrase &lsquo;fjaka&rsquo;, or a dreamy state born from contentedness in one&rsquo;s life. Through small hubs nested in Taichung and Spain, we&rsquo;re inviting people and self-improving AI to live side by side.</h3>
+      <h3 class="r">Inspired by the Croatian phrase &lsquo;fjaka&rsquo;, or a dreamy state born from contentedness in one&rsquo;s life. Through small hubs nested in Japan and Greece, we&rsquo;re inviting people and self-improving AI to live side by side.</h3>
       <h3 class="r" style="--d:1">It’s simple on purpose. A few homes, shared land, sun for energy, water from the ground and food we grow ourselves.</h3>
       <h3 class="r" style="--d:2">Everything here improves itself in loops. The solar learns where to catch more light, the garden learns from every harvest, homes tune their own energy and water, and the tools get better each time they’re used. Each loop feeds the next.</h3>
       <h3 class="r" style="--d:3">That frees us to go back to creating: building, growing, cooking, making, and enjoying the fruits of our own labour.</h3>
@@ -363,9 +364,8 @@ body.peek header.solid{background:transparent}
 <div class="film" id="film" role="dialog" aria-modal="true" aria-label="Our land">
   <button class="x" aria-label="Close film">×</button>
   <div class="box">
-    <div class="duo">
+    <div class="duo one">
       <figure><div class="cam jp" data-cam="-DDn7lAxR-8"><div class="yt"><span></span></div><div class="cover"></div><b>Japan</b></div><figcaption>Live from the grasslands of Kusasenri, Aso, Kumamoto</figcaption></figure>
-      <figure><div class="cam tw" data-cam="6kUEK3LVrro"><div class="yt"><span></span></div><div class="cover"></div><b>Taiwan</b></div><figcaption>Live from the rice fields of Chishang, Taitung &middot; public camera by Taitung County</figcaption></figure>
     </div>
     <div hidden><div id="ph"></div><video id="vid" playsinline></video><input type="file" id="pick"></div>
   </div>
