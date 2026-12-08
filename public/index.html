@@ -113,6 +113,7 @@ body.intro .snd{opacity:0;pointer-events:none}
 .bar .cta{margin-left:6px;padding:9px 16px!important;background:var(--ink);color:var(--bg)!important;border-radius:999px}.bar .cta::after{display:none}.bar .cta:hover{background:#3a3833}
 .herocta{display:inline-block;margin-top:22px;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px;text-shadow:0 0 10px var(--bg)}
 .herocta span{display:inline-block;transition:transform .3s}.herocta:hover span{transform:translateX(4px)}
+.herocta .lw,.herocta:hover .lw{transform:none;position:relative;overflow:hidden;vertical-align:bottom;white-space:nowrap;transition:width .7s cubic-bezier(.6,0,.2,1)}.herocta .lw b{font-weight:inherit;display:inline-block;transition:transform .7s cubic-bezier(.6,0,.2,1),opacity .7s}.herocta .lw b.out{position:absolute;left:0;top:0;transform:translateY(-105%);opacity:0}.herocta .lw b.in{transform:translateY(105%);opacity:0}
 .stat a.commit{text-decoration:none;display:inline-flex;align-items:center}
 .join{position:fixed;inset:0;z-index:11;background:var(--bg);overflow:auto;padding:0 max(3vw,16px) 80px;opacity:0;transition:opacity .5s ease}
 .join.on{opacity:1}
@@ -284,7 +285,7 @@ body.peek header.solid{background:transparent}
 <section class="hero" id="home" data-scene="cycle"><div class="stage">
   <div class="lede">
     <h1 class="rot" id="rot" aria-live="off"><span class="on">The world&rsquo;s first <span style="white-space:nowrap">self-improving</span> community.</span><span aria-hidden="true" class="long">Inspired by the Croatian phrase, &lsquo;fjaka&rsquo; is a dreamy state born from contentedness in one&rsquo;s&nbsp;life.</span><span aria-hidden="true" class="long">When AI changes everything, come home to the&nbsp;land.</span></h1>
-    <a class="herocta" href="#join">Greet your neighbours <span aria-hidden="true">&rarr;</span></a>
+    <a class="herocta" href="#join" aria-label="Learn to fish, weave, farm and more with us">Learn to <span class="lw" aria-hidden="true"><b>fish</b></span> <span aria-hidden="true">&rarr;</span></a>
     <div class="ticks" id="ticks" role="group" aria-label="Scenes"></div>
   </div>
   <div class="copy">
@@ -1153,6 +1154,12 @@ film.querySelector(".x").addEventListener("click",closeFilm);
 document.getElementById("pick").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;vid.src=URL.createObjectURL(f);vid.style.display="block";document.getElementById("ph").style.display="none";vid.play().catch(()=>{})});
 addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(film.classList.contains("on"))closeFilm();else if(openPanel)closeP();else if(!join.hidden)closeJoin()});
 /* the commit-to-move page: its own full screen, reached at #join so it can be linked to */
+/* hero call to action: "Learn to ___" cycles through what people learn here */
+(()=>{const lw=document.querySelector(".herocta .lw");if(!lw)return;const W=["fish","weave","farm","build","forage","cook","harvest the sun","heal","govern","live with AI"];let i=0;
+ const fit=b=>{lw.style.width=b.getBoundingClientRect().width+"px"};fit(lw.firstElementChild);
+ setInterval(()=>{if(document.hidden)return;i=(i+1)%W.length;const old=lw.firstElementChild,nb=document.createElement("b");nb.textContent=W[i];
+  if(reduce){old.textContent=W[i];lw.style.width="";return}
+  nb.className="in";lw.appendChild(nb);old.className="out";fit(nb);requestAnimationFrame(()=>requestAnimationFrame(()=>{nb.className=""}));setTimeout(()=>old.remove(),750)},2600)})();
 const join=document.getElementById("join"),jf=join.querySelector("form");
 /* phone country codes: the open list shows flag, country and code; once picked, the box shows just the flag and code */
 (()=>{const cc=document.querySelector('select[name="cc"]');if(!cc)return;const os=[...cc.options];
