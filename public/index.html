@@ -1248,6 +1248,61 @@ const join=document.getElementById("join"),jf=join.querySelector("form");let joi
     else{g.lineWidth=.9*u;g.beginPath();for(let k=0;k<=8;k++){const q=k/8;k?g.lineTo(-sz*.6+q*sz*1.2,Math.sin(q*TAU)*sz*.25):g.moveTo(-sz*.6,0)}g.stroke()}
     g.restore()}g.fillStyle=INK;g.strokeStyle=INK}
   g.globalAlpha=1}
+ /* the letter: a sealed envelope held between the two hands; the wax seal breaks, the flap opens and a handwritten letter slides out. S={seal,flap,rev,fr} all 0..1 */
+ function envelope(g,cx,cy,w,h,b,u,S){const R=q=>hash(q*1.731+b*.37+7),cl=v=>Math.max(0,Math.min(1,v)),E=v=>{v=cl(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2};
+  g.strokeStyle=INK;g.fillStyle=INK;g.lineCap="round";g.lineJoin="round";
+  const x0=cx-w/2,x1=cx+w/2,yT=cy-h*.25,yB=cy+h*.62,eh=yB-yT,fh=eh*.52;
+  const poly=P=>{g.beginPath();g.moveTo(P[0][0],P[0][1]);P.slice(1).forEach(p=>g.lineTo(p[0],p[1]));g.closePath()};
+  const dot=(x,y,a,s=.9)=>{g.globalAlpha=a;g.fillRect(x,y,u*s,u*s)};
+  const L=(P,wd,a,sd)=>{if(a<=.01)return;sk(g,P,wd*u,a,sd,.6*u)};
+  const blank=P=>{g.globalAlpha=1;g.fillStyle=BG;poly(P);g.fill();g.fillStyle=INK};
+  const inPoly=(P,n,f,sd)=>{let a=1e9,c=-1e9,d=1e9,e=-1e9;P.forEach(p=>{a=Math.min(a,p[0]);c=Math.max(c,p[0]);d=Math.min(d,p[1]);e=Math.max(e,p[1])});poly(P);for(let q=0;q<n;q++){const x=a+R(q+sd)*(c-a),y=d+R(q+sd+.5)*(e-d);if(g.isPointInPath(x,y))f(x,y,(x-a)/(c-a||1),(y-d)/(e-d||1),q)}};
+  const seg=(A,B,wd,a,sd)=>L([A,[(A[0]+B[0])/2,(A[1]+B[1])/2],B],wd,a,sd),edges=(P,wd,a,sd)=>P.forEach((p,i)=>seg(p,P[(i+1)%P.length],wd,a,sd+i*2));
+  const seal=cl(S.seal),fl=E(S.flap),rev=E(S.out),fr=E(S.fr);
+  const rect=[[x0,yT],[x1,yT],[x1,yB],[x0,yB]];
+  /* the flap hinges on the top edge: its tip swings from below the edge (closed) to above it (open) */
+  const tipY=yT+fh*Math.cos(fl*Math.PI),flap=[[x0,yT],[x1,yT],[cx,tipY]],open=fl>.5;
+  const drawFlap=()=>{if(Math.abs(tipY-yT)<u*1.5){seg([x0,yT],[x1,yT],1.3,.9,700+b);return}
+   blank(flap);const inside=open;inPoly(flap,Math.round(w*Math.abs(tipY-yT)/(inside?22:12)/(u*u)),(x,y,fx,fy)=>{const d=inside?1-Math.abs(y-tipY)/Math.abs(yT-tipY):fy;if(R(x*.23+y*.19)<(inside?.12+.25*d:.1+.45*d*d))dot(x,y,.25+.4*R(x+y*2))},31);
+   for(let r=0;r<2;r++){const al=r?.4:.9,wd=r?.7:1.3;seg([x0,yT],[cx,tipY],wd,al,710+r*5+b);seg([x1,yT],[cx,tipY],wd,al,712+r*5+b)}};
+  /* the letter: folded once, a few handwritten lines and a signature */
+  const lw=w*.84,lh=lw*.62;
+  const drawLetter=(lx,ly,an,sc)=>{g.save();g.translate(lx,ly);g.rotate(an);g.scale(sc,sc);
+   const P=[[-lw/2,-lh/2],[lw/2-lw*.08,-lh/2],[lw/2,-lh/2+lw*.08],[lw/2,lh/2],[-lw/2,lh/2]];blank(P);
+   inPoly(P,Math.round(lw*lh/(30*u*u)),(x,y,fx,fy)=>dot(x,y,.12+.25*fy),71);
+   edges(P,1.2,.85,510+b);L([[lw/2-lw*.08,-lh/2],[lw/2-lw*.08,-lh/2+lw*.08],[lw/2,-lh/2+lw*.08]],.8,.6,512+b);
+   L([[-lw/2,lh*.06],[lw/2,lh*.06]],.6,.3,514+b);
+   L([[-lw*.38,-lh*.3],[-lw*.33,-lh*.34],[-lw*.27,-lh*.29],[-lw*.2,-lh*.33]],.8,.7,516+b);
+   for(let k=0;k<6;k++){const y=-lh*.17+lh*k*.11+(k>2?lh*.04:0),x2=lw*(k===5?.02:.38-.1*R(k+3)),P2=[];for(let j=0;j<=16;j++){const x=-lw*.38+(x2+lw*.38)*j/16;P2.push([x,y+Math.sin(j*1.9+k*2.3)*lh*.02+(R(j+k*20)-.5)*lh*.014])}L(P2,.65,.6,520+k*3+b)}
+   L([[lw*.12,lh*.4],[lw*.18,lh*.34],[lw*.24,lh*.41],[lw*.3,lh*.35],[lw*.36,lh*.39]],.8,.75,540+b);g.restore()};
+  /* back of the envelope: its inside shows dark once the flap is open */
+  blank(rect);if(fl>0){g.save();poly(rect);g.clip();const iy=yT+eh*.5;inPoly([[x0,yT],[x1,yT],[x1,iy],[x0,iy]],Math.round(w*eh*.5/(3*u*u)),(x,y,fx,fy)=>{if(R(x*.13+y*.07)<(.6-.45*fy)*fl)dot(x,y,.3+.4*R(x+y))},61);g.restore()}
+  if(open)drawFlap();
+  /* the letter rises out of the pocket; the pocket hides whatever is still inside */
+  const lyIn=yB-lh*.5,lyOut=yT-lh*.56,lyEnd=yT-lh*.18;
+  if(rev>0&&fr<=0)drawLetter(cx+w*.02*rev,lerp(lyIn,lyOut,rev),-.05*rev,1);
+  /* the pocket: the front of the envelope, folded in from the sides and the bottom */
+  const mid=[cx,yT+eh*.56];
+  blank(rect);inPoly(rect,Math.round(w*eh/(14*u*u)),(x,y,fx,fy)=>{if(R(x*.21+y*.11)<(.12+.45*fy*fy+.15*Math.abs(fx-.5)))dot(x,y,.25+.4*R(x+y*3))},91);
+  for(let r=0;r<2;r++){const al=r?.35:.6,wd=r?.6:1;seg([x0,yB],[mid[0]-w*.06,mid[1]-eh*.03],wd,al,720+r*5+b);seg([x1,yB],[mid[0]+w*.06,mid[1]-eh*.03],wd,al,722+r*5+b);L([[mid[0]-w*.06,mid[1]-eh*.03],[cx,mid[1]-eh*.06],[mid[0]+w*.06,mid[1]-eh*.03]],wd,al,724+r*5+b)}
+  for(let r=0;r<2;r++){const al=r?.45:.9,wd=r?.7:1.5;edges(rect,wd,al,740+r*9+b)}
+  if(!open)drawFlap();
+  /* the wax seal on the flap's tip: a stippled round blot with a little sprig pressed in; it cracks in two and the halves fall away */
+  if(seal<1&&!open){const sr=w*.075,sy=tipY-sr*.35;[-1,1].forEach((sg,i)=>{const dx=sg*seal*w*.12,dy=seal*seal*h*.5,an=sg*seal*.8,al=1-cl((seal-.4)/.6);if(al<=0)return;g.save();g.translate(cx+dx,sy+dy);g.rotate(an);
+    const P=[[0,-sr]];for(let q=0;q<=14;q++){const a=-Math.PI/2+sg*q/14*Math.PI,rr=sr*(1+.08*Math.sin(q*2.7+i));P.push([Math.cos(a)*rr,Math.sin(a)*rr])}P.push([sg*sr*.06,sr*.3],[-sg*sr*.04,-sr*.2]);
+    g.globalAlpha=al;g.fillStyle=BG;poly(P);g.fill();g.fillStyle=INK;inPoly(P,Math.round(sr*sr/(.45*u*u)),(x,y,fx,fy)=>{const d=Math.hypot(x,y)/sr;if(R(x*.7+y*.3)<.3+.6*d)dot(x,y,al*(.4+.45*R(x*3+y)))},81+i*7);
+    L(P,1.1,.85*al,760+i+b);if(!seal){g.globalAlpha=.85;g.font=`600 ${Math.round(sr*1.15)}px "EB Garamond",Georgia,serif`;g.textAlign="center";g.textBaseline="middle";g.fillStyle=BG;g.beginPath();g.arc(0,0,sr*.5,0,TAU);g.fill();g.fillStyle=INK;g.fillText("F",0,sr*.06);L(P.slice(1,P.length-2).map(([x,y])=>[x*.72,y*.72]),.7,.5*al,775+i+b)}g.restore()});g.globalAlpha=1}
+  /* once it is all the way out, the letter comes forward over the envelope */
+  if(fr>0)drawLetter(cx+w*.02-w*.03*fr,lerp(lyOut,lyEnd,fr),-.05-.06*fr,1+.08*fr);
+  /* fingertips curling round the envelope's sides: the person's on the left, the machine's (with joint lines) on the right */
+  [-1,1].forEach((sg,i)=>{const ex=sg<0?x0:x1,fy0=cy+h*.02,fl2=w*.085;for(let f=0;f<4;f++){const frr=h*.05*(f===3?.82:1),y=fy0+f*h*.05*1.18,len=fl2*[.92,1,.95,.75][f],tx=ex-sg*len;
+    const P=[[ex+sg*frr*.6,y-frr*.5],[tx+sg*frr*.5,y-frr*.55],[tx,y],[tx+sg*frr*.5,y+frr*.55],[ex+sg*frr*.6,y+frr*.5]];
+    g.globalAlpha=1;g.fillStyle=BG;g.beginPath();g.moveTo(P[0][0],P[0][1]);g.lineTo(P[1][0],P[1][1]);g.quadraticCurveTo(tx-sg*frr*.05,y,P[3][0],P[3][1]);g.lineTo(P[4][0],P[4][1]);g.closePath();g.fill();g.fillStyle=INK;
+    const n=Math.round(len*frr/(5*u*u));for(let q=0;q<n;q++){const s=R(q+51+f*3+i*17),t=R(q+52+f*3+i*17);const x=ex+sg*frr*.5-sg*s*(len+frr*.4),yy=y+(t-.5)*frr*.95;if(R(q+53)<.2+.5*Math.abs(t-.5)*2)dot(x,yy,.35+.4*R(q+54))}
+    L([P[0],P[1],[tx,y],P[3],P[4]],1.1,.85,390+f+i*10+b);
+    if(sg>0){L([[tx+frr*.9+len*.35,y-frr*.5],[tx+frr*.9+len*.35,y+frr*.5]],.8,.6,400+f+b);g.globalAlpha=.7;g.beginPath();g.arc(tx+frr*.9+len*.35,y,u*1.3,0,TAU);g.stroke()}
+    else L([[tx+len*.12+frr*.25,y-frr*.3],[tx+len*.08+frr*.2,y+frr*.25]],.6,.45,410+f+b)}});
+  g.globalAlpha=1}
 const RELIEF=(()=>{const cv2=document.getElementById("relief");if(!cv2)return null;let frames=[],key="",raf=0,t0=0,geo=null,lastDraw=0;
  function capture(){const k=W+"x"+H+"@"+dpr;if(k===key&&frames.length)return;key=k;frames=[];
   const Kh=Math.min(W/1180,H/660),hs=Kh*.74,cw=1180*Kh*.92,ch=cw*.46,cx=W/2,cy=H*.45+10*hs,sx=Math.round((cx-cw/2)*dpr),sy=Math.round((cy-ch*.52)*dpr),PW=Math.round(cw*dpr),PH2=Math.round(ch*dpr);
@@ -1266,8 +1321,8 @@ const RELIEF=(()=>{const cv2=document.getElementById("relief");if(!cv2)return nu
   ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);ctx.restore();
   geo={cx:frames[0].width/2,cy:Math.round(PW*.04)+PH2*.47,w:PW*.25,h:PH2*.4}}
  /* timeline in seconds: closed, ribbon unties, lid lifts away, letter and counter rise, then the counter ticks up and it stays open */
- function state(s){const c=v=>Math.max(0,Math.min(1,v));return{rib:c((s-1.2)/3.2),lid:c((s-4.6)/1.8),rev:c((s-6)/2.2),cnt:1140+Math.min(60,Math.max(0,Math.floor((s-8.4)/.05))),boom:0}}
- function draw(s){const b=reduce?0:Math.floor(s/.17)%3,c=frames[b];if(cv2.width!==c.width)cv2.width=c.width;if(cv2.height!==c.height)cv2.height=c.height;const g=cv2.getContext("2d");g.globalAlpha=1;g.drawImage(c,0,0);gift(g,geo.cx,geo.cy,geo.w,geo.h,b,dpr,state(s))}
+ function state(s){const c=v=>Math.max(0,Math.min(1,v));return{seal:c((s-1)/1),flap:c((s-2)/1.3),out:c((s-3.4)/1.8),fr:c((s-5.3)/1.1),rib:c((s-1.2)/3.2),lid:c((s-4.6)/1.8),rev:c((s-6)/2.2),cnt:1140+Math.min(60,Math.max(0,Math.floor((s-8.4)/.05))),boom:0}}
+ function draw(s){const b=reduce?0:Math.floor(s/.17)%3,c=frames[b];if(cv2.width!==c.width)cv2.width=c.width;if(cv2.height!==c.height)cv2.height=c.height;const g=cv2.getContext("2d");g.globalAlpha=1;g.drawImage(c,0,0);envelope(g,geo.cx,geo.cy,geo.w,geo.h,b,dpr,state(s))}
  function loop(ts){raf=requestAnimationFrame(loop);if(ts-lastDraw<1000/30)return;lastDraw=ts;draw(Math.max(0,(ts-t0)/1000))}
  return{start(){capture();cancelAnimationFrame(raf);if(reduce){draw(99);return}t0=performance.now();lastDraw=0;draw(0);raf=requestAnimationFrame(loop)},stop(){cancelAnimationFrame(raf)}}})();
 
