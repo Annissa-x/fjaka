@@ -34,22 +34,33 @@ const clean = (v, max = 200) => String(v ?? "").trim().slice(0, max);
 
 // The membership price is created once in Stripe and found again by its lookup key,
 // so changing the interval or currency in wrangler.jsonc just makes (or reuses) the matching price.
+const PRODUCT = {
+  name: "FJAKA neighbour: name a tree on our land, plus monthly letters",
+  description:
+    "Name one of the trees on our land, and get a handwritten letter from FJAKA every month by post, plus priority access to our first hub.",
+};
+
 async function membershipPrice(stripe, env) {
   const interval = env.MEMBERSHIP_INTERVAL || "once";
   const currency = (env.MEMBERSHIP_CURRENCY || "usd").toLowerCase();
   const amount = Number(env.MEMBERSHIP_AMOUNT || 4900);
   const lookupKey = `fjaka_membership_${interval}_${currency}_${amount}`;
 
-  const found = await stripe.prices.list({ lookup_keys: [lookupKey], active: true, limit: 1 });
-  if (found.data.length) return { price: found.data[0], recurring: interval !== "once" };
+  const found = await stripe.prices.list({ lookup_keys: [lookupKey], active: true, limit: 1, expand: ["data.product"] });
+  if (found.data.length) {
+    const price = found.data[0];
+    // Keep the product's name and description in step with what the site offers.
+    if (price.product?.name !== PRODUCT.name || price.product?.description !== PRODUCT.description) {
+      await stripe.products.update(price.product.id, PRODUCT);
+    }
+    return { price, recurring: interval !== "once" };
+  }
 
   const products = await stripe.products.search({ query: "metadata['fjaka']:'membership'", limit: 1 });
   const product =
     products.data[0] ||
     (await stripe.products.create({
-      name: "FJAKA supporter membership",
-      description:
-        "A handwritten letter from FJAKA every month by post, an analog keepsake, and priority access to our first hub.",
+      ...PRODUCT,
       metadata: { fjaka: "membership" },
     }));
 
@@ -108,6 +119,13 @@ async function createCheckout(request, env) {
   }
   const phone = clean([f.cc, f.phone].filter(Boolean).join(" "), 40);
 
+  // The tree the new neighbour names (1 to 10) and its name. Optional until the tree picker is live.
+  const treeNum = Number(f.tree);
+  const tree = Number.isInteger(treeNum) && treeNum >= 1 && treeNum <= 10 ? String(treeNum) : "";
+  const treeName = clean(f.tree_name, 40).replace(/[\u0000-\u001f]/g, "");
+  if (f.tree != null && f.tree !== "" && !tree) return json({ error: "Please pick one of the trees." }, 400);
+  const treeMeta = { ...(tree && { tree }), ...(treeName && { tree_name: treeName }) };
+
   const stripe = stripeClient(env);
   const { price, recurring } = await membershipPrice(stripe, env);
   const origin = new URL(request.url).origin;
@@ -133,6 +151,7 @@ async function createCheckout(request, env) {
     ...(hasAddress && { address, shipping: { name: `${first} ${last}`, address } }),
     metadata: {
       committed_to_move: "yes",
+      ...treeMeta,
       source: "fjaka.city join form",
       ...(!hasAddress && clean(f.country) && { country_typed: clean(f.country, 100) }),
     },
@@ -147,7 +166,7 @@ async function createCheckout(request, env) {
     shipping_address_collection: { allowed_countries: SHIP_COUNTRIES },
     automatic_tax: { enabled: env.STRIPE_TAX_ENABLED === "true" },
     ...(recurring ? {} : { invoice_creation: { enabled: true } }),
-    metadata: { fjaka: "membership", committed_to_move: "yes" },
+    metadata: { fjaka: "membership", committed_to_move: "yes", ...treeMeta },
     integration_identifier: `fjaka_join_${randomLetters(8)}`,
     success_url: `${origin}/?joined={CHECKOUT_SESSION_ID}#join`,
     cancel_url: `${origin}/#join`,
