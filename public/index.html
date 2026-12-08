@@ -285,7 +285,7 @@ body.peek header.solid{background:transparent}
 <section class="hero" id="home" data-scene="cycle"><div class="stage">
   <div class="lede">
     <h1 class="rot" id="rot" aria-live="off"><span class="on">The world&rsquo;s first <span style="white-space:nowrap">self-improving</span> community.</span><span aria-hidden="true" class="long">Inspired by the Croatian phrase, &lsquo;fjaka&rsquo; is a dreamy state born from contentedness in one&rsquo;s&nbsp;life.</span><span aria-hidden="true" class="long">When AI changes everything, come home to the&nbsp;land.</span></h1>
-    <a class="herocta" href="#join" aria-label="Learn to fish, weave, farm and more with us">Learn to <span class="lw" aria-hidden="true"><b>fish</b></span> <span aria-hidden="true">&rarr;</span></a>
+    <a class="herocta" href="#join" aria-label="Harvest the sun, the sea and the land with us">Harvest the <span class="lw" aria-hidden="true"><b>sun</b></span> <span aria-hidden="true">&rarr;</span></a>
     <div class="ticks" id="ticks" role="group" aria-label="Scenes"></div>
   </div>
   <div class="copy">
@@ -1154,8 +1154,8 @@ film.querySelector(".x").addEventListener("click",closeFilm);
 document.getElementById("pick").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;vid.src=URL.createObjectURL(f);vid.style.display="block";document.getElementById("ph").style.display="none";vid.play().catch(()=>{})});
 addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(film.classList.contains("on"))closeFilm();else if(openPanel)closeP();else if(!join.hidden)closeJoin()});
 /* the commit-to-move page: its own full screen, reached at #join so it can be linked to */
-/* hero call to action: "Learn to ___" cycles through what people learn here */
-(()=>{const lw=document.querySelector(".herocta .lw");if(!lw)return;const W=["fish","weave","farm","build","forage","cook","harvest the sun","heal","govern","live with AI"];let i=0;
+/* hero call to action: "Harvest the ___" cycles through sun, sea and land */
+(()=>{const lw=document.querySelector(".herocta .lw");if(!lw)return;const W=["sun","sea","land"];let i=0;
  const fit=b=>{lw.style.width=b.getBoundingClientRect().width+"px"};fit(lw.firstElementChild);
  setInterval(()=>{if(document.hidden)return;i=(i+1)%W.length;const old=lw.firstElementChild,nb=document.createElement("b");nb.textContent=W[i];
   if(reduce){old.textContent=W[i];lw.style.width="";return}
